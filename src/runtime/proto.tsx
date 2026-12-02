@@ -221,10 +221,11 @@ export const pressLevel = (el: HTMLElement) => { const r = el.getBoundingClientR
 const norm = (t: string) => t.toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, " ").trim().slice(0, 24);
 // What a finger is on: the nearest tappable layer
 export const TAPPABLE = 'button, a, label, [data-own], [class*="cursor-pointer"], [data-name^="Button"], [data-name^="Option"], [data-name^="Row"], [data-name^="Tile"], [data-name^="Card"], [data-name^="Chip"], [data-name^="Tab"], [data-name^="tab "], [data-name^="Ask Bar"], [data-name^="Link"], [data-name^="Back"], [data-name^="More"], [data-name^="Close"], [data-name^="Open"], [data-name^="Toggle"], [data-name^="Topic"], [data-name^="Car 360"], [data-name^="Send"], [data-name*="→"]';
-// ---------- the real screen: phones taller than 390 x 844 get a taller view; the bottom of every screen
-// (buttons, tab bar, sheets) moves down with it, the top stays where Figma has it. dy = view height - 844.
+// ---------- the real screen: the view is as tall as the phone (in Figma points at the phone's width). dy = view height - 844.
+// Taller phone (dy > 0): the bottom of every screen (buttons, tab bar, sheets) moves down, the top stays where Figma has it.
+// Shorter view (dy < 0, e.g. Safari with its bars): the bottom moves up and stays put, and the screen content scrolls under it.
 let viewDy = 0; const dyListeners = new Set<() => void>();
-export function setViewDy(dy: number) { dy = Math.max(0, Math.round(dy)); if (dy === viewDy) return; viewDy = dy; dyListeners.forEach(f => f()); }
+export function setViewDy(dy: number) { dy = Math.max(-204, Math.round(dy)); if (dy === viewDy) return; viewDy = dy; dyListeners.forEach(f => f()); }
 function useViewDy() { const [d, setD] = useState(viewDy); useEffect(() => { const f = () => setD(viewDy); dyListeners.add(f); return () => { dyListeners.delete(f); }; }, []); return d; }
 const BOTTOM = 560; // Figma y from which a layer belongs to the bottom of the screen
 const SCROLL_TIMELINE = typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: scroll()");
@@ -239,6 +240,7 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
   const pinnedRef = useRef<HTMLElement[]>([]);
   const runRef = useRef(run); runRef.current = run;
   const scrolls = f.h > VIEW_H;
+  const short = dy < 0 && !sheet && f.h <= VIEW_H, scrollsNow = scrolls || short;
   useLayoutEffect(() => { const c = canvasRef.current!; CANVASES.set(layer.key, c); return () => { CANVASES.delete(layer.key); }; }, [layer.key]);
 
   useLayoutEffect(() => {
@@ -255,7 +257,7 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
     mo.observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
     if (!entered.current) canvas.classList.add("measuring"); // sheets are measured where they end up, not mid-slide
     const root = canvas.firstElementChild as HTMLElement | null; if (!root) return;
-    canvas.querySelectorAll<HTMLElement>("[data-dy]").forEach(e => { e.style.marginTop = ""; delete e.dataset.dy; }); // measure at Figma positions
+    canvas.querySelectorAll<HTMLElement>("[data-dy]").forEach(e => { e.style.marginTop = ""; if (e.dataset.dy === "pin") { e.classList.remove("pinned"); e.style.removeProperty("--pin"); e.style.transform = ""; e.style.pointerEvents = ""; } delete e.dataset.dy; }); // measure at Figma positions
     const byId = (id: string) => canvas.querySelector(`[data-node-id="${CSS.escape(id)}"]`) as HTMLElement | null;
     const cr = canvas.getBoundingClientRect(), sc = cr.width / 390 || 1;
     const rel = (e: Element) => { const r = e.getBoundingClientRect(); return [(r.left - cr.left) / sc, (r.top - cr.top) / sc, r.width / sc, r.height / sc]; };
@@ -324,7 +326,7 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
         el.addEventListener("click", h); cleanups.push(() => { el!.removeEventListener("click", h); el!.classList.remove("tap"); });
         return;
       }
-      const fixed = scrolls && ((id ? f.fixed.includes(id) : false) || fixedBoxes.some(q => b[0] >= q[0] - 2 && b[1] >= q[1] - 2 && b[0] + b[2] <= q[0] + q[2] + 2 && b[1] + b[3] <= q[1] + q[3] + 2));
+      const fixed = (short && b[1] >= BOTTOM) || scrolls && ((id ? f.fixed.includes(id) : false) || fixedBoxes.some(q => b[0] >= q[0] - 2 && b[1] >= q[1] - 2 && b[0] + b[2] <= q[0] + q[2] + 2 && b[1] + b[3] <= q[1] + q[3] + 2));
       left.push({ i, fixed });
     });
     setSpots(left);
@@ -336,7 +338,13 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
         if (getComputedStyle(el).position !== "absolute") continue;
         const r = el.getBoundingClientRect(), top = (r.top - crY) / sc, h = r.height / sc;
         const move = sheet ? !(top <= 2 && h >= VIEW_H - 44) : top >= BOTTOM;
-        if (move) { el.style.marginTop = dy + "px"; el.dataset.dy = "1"; }
+        if (!move) continue;
+        el.style.marginTop = (sheet && dy < 0 ? Math.max(dy, 8 - top) : dy) + "px"; el.dataset.dy = "1";
+        if (short) { // keep the bottom (buttons, tab bar, fades) on screen while the content scrolls
+          el.dataset.dy = "pin"; el.classList.add("pinned"); el.style.setProperty("--pin", -dy + "px"); pinned.push(el);
+          if (!(el.classList.contains("tap") || el.matches(TAPPABLE))) { el.style.pointerEvents = "none";
+            el.querySelectorAll<HTMLElement>(`${TAPPABLE}, .tap, input, textarea`).forEach(c => { c.style.pointerEvents = "auto"; }); }
+        }
       }
     }
     canvas.classList.remove("measuring");
@@ -378,11 +386,12 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
   };
   const spot = (fixed: boolean) => spots.filter(s => s.fixed === fixed).map(({ i }) => { const r = f.r[i];
     const b = r[0], down = dy && (sheet ? !(b[1] <= 2 && b[3] >= VIEW_H - 44) : b[1] >= BOTTOM);
-    return <Hotspot key={i} idx={i} box={down ? [b[0], b[1] + dy, b[2], b[3]] : b} canvas={canvasRef} onTap={() => { haptic(); run(r[2], true); }} />; });
+    const shift = !down ? 0 : sheet && dy < 0 ? Math.max(dy, 8 - b[1]) : dy;
+    return <Hotspot key={i} idx={i} box={shift ? [b[0], b[1] + shift, b[2], b[3]] : b} canvas={canvasRef} onTap={() => { haptic(); run(r[2], true); }} />; });
 
   return (
     <div className={`screen-layer anim-${layer.anim}${layer.overlay && !layer.under ? " is-overlay" : ""}`} style={{ animationDuration: layer.dur + "ms", pointerEvents: active ? "auto" : "none" }} aria-hidden={!active}>
-      <div className="screen-scroll" ref={scrollRef} onScroll={scrolls ? onScroll : undefined} style={{ overflowY: scrolls ? "auto" : "hidden" }}>
+      <div className="screen-scroll" ref={scrollRef} onScroll={scrollsNow ? onScroll : undefined} style={{ overflowY: scrollsNow ? "auto" : "hidden" }}>
         {scrolls && <div className="scroll-fade" aria-hidden="true" />}
         <div className="screen-canvas" ref={canvasRef} style={{ height: Math.max(f.h, VIEW_H + dy) }} onClick={onCanvasClick}>
           {children}

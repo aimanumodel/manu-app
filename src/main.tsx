@@ -79,19 +79,31 @@ function App() {
 }
 void PROTO;
 // Fit the 390 x 844 phone into any window (desktop frame, or full screen on a phone)
-// On a real phone the app fills the screen at its real proportions: the width is the phone's width (390 Figma points),
-// a taller phone gets a taller view (the bottom of each screen moves down), a shorter one is scaled to fit its height.
+// On a real phone the app fills the screen at its real proportions: the width is the phone's width (390 Figma points)
+// and the view is exactly as tall as the screen (taller or shorter than 844; see setViewDy in runtime/proto).
 // The phone's own status bar and home bar replace the drawn ones (9:41).
+const probe = document.createElement("div");
+probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100dvh;visibility:hidden;pointer-events:none";
+document.body.appendChild(probe);
+function screenHeight() {
+  // innerHeight does not change when the keyboard opens (visualViewport does); 100dvh fixes iOS home-screen apps
+  // that report a height without the status bar at start
+  let h = Math.max(innerHeight, probe.getBoundingClientRect().height);
+  const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
+  if (standalone && innerHeight > innerWidth) h = Math.max(h, screen.height);
+  return h;
+}
 const fit = () => {
-  const phone = innerWidth <= 520, m = phone ? 0 : 48, h = (window.visualViewport?.height || innerHeight), de = document.documentElement;
+  const phone = Math.min(innerWidth, screen.width) <= 520, m = phone ? 0 : 48, h = phone ? screenHeight() : innerHeight, de = document.documentElement;
   de.classList.toggle("is-phone", phone);
   let s: number, vh = 844;
-  if (phone) { s = innerWidth / 390; vh = h / s; if (vh < 844) { s = h / 844; vh = 844; } }
+  if (phone) { s = innerWidth / 390; vh = h / s; if (vh < 640) { s = h / 640; vh = 640; } } // very short (landscape, tiny window): scale
   else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
   de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px");
   setViewDy(vh - 844);
 };
-window.visualViewport?.addEventListener("resize", fit);
+addEventListener("orientationchange", () => setTimeout(fit, 300));
+
 addEventListener("resize", fit); fit();
 createRoot(document.getElementById("device")!).render(<App />);
 startDiag(); startServices(); // ESP32 bridge, AI and voice on the Mac: all optional, the app works without them
