@@ -99,7 +99,7 @@ const fit = () => {
   let s: number, vh = 844;
   if (phone) { s = innerWidth / 390; vh = h / s; if (vh < 640) { s = h / 640; vh = 640; } } // very short (landscape, tiny window): scale
   else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
-  de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px");
+  de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px"); de.style.setProperty("--sh", h + "px");
   setViewDy(vh - 844);
 };
 addEventListener("orientationchange", () => setTimeout(fit, 300));
