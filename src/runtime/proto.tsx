@@ -228,7 +228,17 @@ let viewDy = 0; const dyListeners = new Set<() => void>();
 export function setViewDy(dy: number) { dy = Math.max(-204, Math.round(dy)); if (dy === viewDy) return; viewDy = dy; dyListeners.forEach(f => f()); }
 function useViewDy() { const [d, setD] = useState(viewDy); useEffect(() => { const f = () => setD(viewDy); dyListeners.add(f); return () => { dyListeners.delete(f); }; }, []); return d; }
 const BOTTOM = 560; // Figma y from which a layer belongs to the bottom of the screen
-const SCROLL_TIMELINE = typeof CSS !== "undefined" && CSS.supports?.("animation-timeline: scroll()");
+/** Pin a layer: position: fixed at its Figma box. Its containing block is the (scaled) phone / screen layer, not the
+ *  scrolling content, so it stays perfectly still while the content scrolls (no per-frame transforms, no jitter). */
+function pinFix(el: HTMLElement, b: Box) {
+  if (el.dataset.pinfix === undefined) el.dataset.pinfix = el.getAttribute("style") || "";
+  Object.assign(el.style, { position: "fixed", left: b[0] + "px", top: b[1] + "px", width: b[2] + "px", height: b[3] + "px",
+    right: "auto", bottom: "auto", margin: "0", translate: "none", transform: "none" });
+  el.classList.add("pinned");
+}
+function unpin(root: HTMLElement) {
+  root.querySelectorAll<HTMLElement>("[data-pinfix]").forEach(e => { e.setAttribute("style", e.dataset.pinfix || ""); delete e.dataset.pinfix; e.classList.remove("pinned"); });
+}
 
 // ---------- one frame ----------
 export function FrameView({ layer, active, children, run }: { layer: Layer; active: boolean; children: ReactNode; run: (a: Act[], fromTap?: boolean) => void }) {
@@ -257,7 +267,8 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
     mo.observe(canvas, { childList: true, subtree: true, attributes: true, attributeFilter: ["src"] });
     if (!entered.current) canvas.classList.add("measuring"); // sheets are measured where they end up, not mid-slide
     const root = canvas.firstElementChild as HTMLElement | null; if (!root) return;
-    canvas.querySelectorAll<HTMLElement>("[data-dy]").forEach(e => { e.style.marginTop = ""; if (e.dataset.dy === "pin") { e.classList.remove("pinned"); e.style.removeProperty("--pin"); e.style.transform = ""; e.style.pointerEvents = ""; } delete e.dataset.dy; }); // measure at Figma positions
+    unpin(canvas); // measure everything at its Figma position
+    canvas.querySelectorAll<HTMLElement>("[data-dy]").forEach(e => { e.style.marginTop = ""; if (e.dataset.dy === "pin") e.style.pointerEvents = ""; delete e.dataset.dy; });
     const byId = (id: string) => canvas.querySelector(`[data-node-id="${CSS.escape(id)}"]`) as HTMLElement | null;
     const cr = canvas.getBoundingClientRect(), sc = cr.width / 390 || 1;
     const rel = (e: Element) => { const r = e.getBoundingClientRect(); return [(r.left - cr.left) / sc, (r.top - cr.top) / sc, r.width / sc, r.height / sc]; };
@@ -275,9 +286,8 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
       if (el && !pinned.some(p => p.contains(el!) || el!.contains(p))) pinned.push(el);
     });
     pinnedRef.current = pinned;
-    const max = Math.max(0, f.h - VIEW_H - dy);
-    pinned.forEach(el => { el.classList.add("pinned"); el.style.setProperty("--pin", max + "px"); });
     const fixedBoxes = pinned.map(rel);
+    pinned.forEach((el, k) => pinFix(el, fixedBoxes[k] as Box));
 
     // 2. bind every reaction to its layer
     const used = new Set<HTMLElement>(); const cleanups: (() => void)[] = []; const left: { i: number; fixed: boolean }[] = [];
@@ -335,13 +345,15 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
       const crY = canvas.getBoundingClientRect().top;
       const cands = scrolls ? pinned : (Array.from(root.children) as HTMLElement[]);
       for (const el of cands) {
-        if (getComputedStyle(el).position !== "absolute") continue;
-        const r = el.getBoundingClientRect(), top = (r.top - crY) / sc, h = r.height / sc;
+        const fixedNow = el.dataset.pinfix !== undefined;
+        if (!fixedNow && getComputedStyle(el).position !== "absolute") continue;
+        const r = el.getBoundingClientRect(), top = fixedNow ? parseFloat(el.style.top) : (r.top - crY) / sc, h = r.height / sc;
         const move = sheet ? !(top <= 2 && h >= VIEW_H - 44) : top >= BOTTOM;
         if (!move) continue;
+        if (short && !pinned.includes(el)) { pinFix(el, rel(el) as Box); pinned.push(el); } // keep the bottom on screen while the content scrolls
         el.style.marginTop = (sheet && dy < 0 ? Math.max(dy, 8 - top) : dy) + "px"; el.dataset.dy = "1";
-        if (short) { // keep the bottom (buttons, tab bar, fades) on screen while the content scrolls
-          el.dataset.dy = "pin"; el.classList.add("pinned"); el.style.setProperty("--pin", -dy + "px"); pinned.push(el);
+        if (short) {
+          el.dataset.dy = "pin";
           if (!(el.classList.contains("tap") || el.matches(TAPPABLE))) { el.style.pointerEvents = "none";
             el.querySelectorAll<HTMLElement>(`${TAPPABLE}, .tap, input, textarea`).forEach(c => { c.style.pointerEvents = "auto"; }); }
         }
@@ -376,7 +388,7 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
   // JS fallback for pinned layers where scroll-driven animations are not supported
   const onScroll = () => { const y = scrollRef.current!.scrollTop;
     scrollRef.current!.classList.toggle("scrolled", y > 6); // content passing under the top bar gets a backdrop
-    if (!SCROLL_TIMELINE) for (const e of pinnedRef.current) e.style.transform = y ? `translateY(${y}px)` : ""; };
+  };
 
   const frameTap = f.r.find(r => r[1] === "C" && r[0][2] === 390 && r[0][3] >= VIEW_H);
   const onCanvasClick = (e: React.MouseEvent) => {

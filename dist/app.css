@@ -50,11 +50,7 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .sheet-in { animation: sheet-in 420ms both cubic-bezier(.16,1,.3,1); }
 @keyframes sheet-in { from { transform: translateY(110%); } to { transform: none; } }
 @keyframes sheet-out { from { transform: none; } to { transform: translateY(110%); } }
-/* Figma "fixed while scrolling" layers: pinned on the compositor, moving exactly with the scroll */
-@supports (animation-timeline: scroll()) {
-  .pinned { animation: pin linear both; animation-timeline: scroll(nearest block); }
-  @keyframes pin { from { transform: translateY(0); } to { transform: translateY(var(--pin)); } }
-}
+/* Figma "fixed while scrolling" layers are position: fixed inside the scaled phone (runtime/proto.tsx pinFix) */
 [data-name$="fade"], [data-name="Bottom dock"], [data-name="Top backdrop"] { pointer-events: none; }
 .tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 /* content entrance, block by block */
@@ -199,7 +195,7 @@ html.manu-listening .screen-layer:not([aria-hidden=true]) [data-orb] .orb-halo c
 @keyframes look-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 /* ---------- on a real phone ---------- */
-html.is-phone, html.is-phone body { height: var(--sh, 100%); overscroll-behavior: none; background: #090e16; }
+html.is-phone, html.is-phone body { height: 100%; overscroll-behavior: none; background: #090e16; }
 /* As tall as the real screen, not the layout viewport: iOS home-screen apps report a viewport shorter than the screen
    (without the status bar), and a box clipped to it leaves an empty band at the bottom. --sh is set in main.tsx. */
 html.is-phone #stage { position: fixed; top: 0; left: 0; right: 0; bottom: auto; height: var(--sh, 100%); }
@@ -211,6 +207,13 @@ html.is-phone * { -webkit-tap-highlight-color: transparent; }
 .screen-layer canvas:not(.drive-canvas) { touch-action: none; }
 
 #diag { position: fixed; left: 8px; right: 8px; top: 60px; z-index: 9999; background: rgba(0,0,0,.85); color: #9f9; font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; padding: 8px; border-radius: 8px; pointer-events: none; }
+
+/* ---------- steady on a phone: no page bounce, no double-tap or pinch zoom of the page, no long-press callouts ---------- */
+html.is-phone { touch-action: manipulation; }
+html.is-phone, html.is-phone body, .screen-scroll { overscroll-behavior: none; }
+html.is-phone #device { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+html.is-phone #device input, html.is-phone #device textarea { -webkit-user-select: text; user-select: text; }
+#device img { -webkit-user-drag: none; user-select: none; }
 
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;

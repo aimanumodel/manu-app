@@ -103,7 +103,15 @@ const fit = () => {
   setViewDy(vh - 844);
 };
 addEventListener("orientationchange", () => setTimeout(fit, 300));
+// iOS: a pinch on the page would zoom the whole app (the 3D view handles its own pinch with pointer events)
+for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
+// Refit only for real size changes (rotation, window), never for the keyboard or a toolbar flicker: no jumps while using it
+let lastW = 0, lastH = 0, fitT = 0;
+const refit = () => { clearTimeout(fitT); fitT = window.setTimeout(() => {
+  const w = innerWidth, h = innerHeight, typing = document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
+  if (w === lastW && (typing || Math.abs(h - lastH) < 2)) return;
+  lastW = w; lastH = h; fit(); }, 120); };
 
-addEventListener("resize", fit); fit();
+addEventListener("resize", refit); fit(); lastW = innerWidth; lastH = innerHeight;
 createRoot(document.getElementById("device")!).render(<App />);
 startDiag(); startServices(); // ESP32 bridge, AI and voice on the Mac: all optional, the app works without them
