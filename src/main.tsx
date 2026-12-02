@@ -83,23 +83,25 @@ void PROTO;
 // and the view is exactly as tall as the screen (taller or shorter than 844; see setViewDy in runtime/proto).
 // The phone's own status bar and home bar replace the drawn ones (9:41).
 const probe = document.createElement("div");
-probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100dvh;visibility:hidden;pointer-events:none";
+probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:100dvh;box-sizing:border-box;padding-top:env(safe-area-inset-top);visibility:hidden;pointer-events:none";
 document.body.appendChild(probe);
-function screenHeight() {
-  // innerHeight does not change when the keyboard opens (visualViewport does); 100dvh fixes iOS home-screen apps
-  // that report a height without the status bar at start
-  let h = Math.max(innerHeight, probe.getBoundingClientRect().height);
-  const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-  if (standalone && innerHeight > innerWidth) h = Math.max(h, screen.height);
-  return h;
-}
+// innerHeight does not change when the keyboard opens (visualViewport does)
+const screenHeight = () => Math.max(innerHeight, probe.getBoundingClientRect().height);
+// Is the page drawn under the phone's status bar (then the design keeps its own status-bar space) or below it
+// (browser, or a Home Screen app with an opaque status bar: then the design's status-bar strip is cut off)?
+const STATUS_CROP = 40; // Figma points of the drawn status bar (50) that are not needed below a real one
+const underStatusBar = () => parseFloat(getComputedStyle(probe).paddingTop) > 0;
 const fit = () => {
   const phone = Math.min(innerWidth, screen.width) <= 520, m = phone ? 0 : 48, h = phone ? screenHeight() : innerHeight, de = document.documentElement;
   de.classList.toggle("is-phone", phone);
-  let s: number, vh = 844;
-  if (phone) { s = innerWidth / 390; vh = h / s; if (vh < 640) { s = h / 640; vh = 640; } } // very short (landscape, tiny window): scale
-  else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
+  let s: number, vh = 844, crop = 0;
+  if (phone) {
+    crop = underStatusBar() ? 0 : STATUS_CROP;
+    s = innerWidth / 390; vh = h / s + crop;
+    if (vh < 640) { s = h / (640 - crop); vh = 640; } // very short (landscape, tiny window): scale
+  } else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
   de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px"); de.style.setProperty("--sh", h + "px");
+  de.style.setProperty("--crop", -crop * s + "px");
   setViewDy(vh - 844);
 };
 addEventListener("orientationchange", () => setTimeout(fit, 300));

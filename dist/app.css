@@ -200,7 +200,7 @@ html.is-phone, html.is-phone body { height: var(--sh, 100%); overflow: hidden; o
    (without the status bar), and a box clipped to it leaves an empty band at the bottom. --sh is set in main.tsx. */
 /* absolute, not fixed: iOS clips fixed boxes to its (too short) viewport, but paints the page itself down to the bottom */
 html.is-phone #stage { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: var(--sh, 100%); }
-html.is-phone #device { top: 0; margin-top: 0; transform-origin: 50% 0; }
+html.is-phone #device { top: var(--crop, 0px); margin-top: 0; transform-origin: 50% 0; }
 html.is-phone [data-name="Status Bar"] > *, html.is-phone [data-name="Home Indicator"] > * { visibility: hidden; } /* the phone draws its own */
 html.is-phone * { -webkit-tap-highlight-color: transparent; }
 

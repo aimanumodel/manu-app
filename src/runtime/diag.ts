@@ -16,7 +16,7 @@ function show() {
 function report() {
   const de = document.documentElement, st = document.getElementById("stage")?.getBoundingClientRect();
   const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-  send("size", `build ${BUILD} | inner ${innerWidth}x${innerHeight} | screen ${screen.width}x${screen.height} | vv ${Math.round(visualViewport?.height || 0)} | standalone ${!!standalone} | --sh ${de.style.getPropertyValue("--sh")} --dh ${de.style.getPropertyValue("--dh")} --fit ${(+de.style.getPropertyValue("--fit")).toFixed(3)} | stage ${st ? Math.round(st.top) + "+" + Math.round(st.height) : "-"}`);
+  send("size", `build ${BUILD} | inner ${innerWidth}x${innerHeight} | screen ${screen.width}x${screen.height} | vv ${Math.round(visualViewport?.height || 0)} | standalone ${!!standalone} | --sh ${de.style.getPropertyValue("--sh")} --dh ${de.style.getPropertyValue("--dh")} --fit ${(+de.style.getPropertyValue("--fit")).toFixed(3)} --crop ${de.style.getPropertyValue("--crop")} | stage ${st ? Math.round(st.top) + "+" + Math.round(st.height) : "-"}`);
 }
 export function startDiag() {
   // three quick taps on the very top of the screen (the status bar) show a size report: handy in a Home Screen app
