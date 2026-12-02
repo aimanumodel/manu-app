@@ -29,6 +29,11 @@ jobs:
           ls -la site site/models
       - name: Self-host the fonts (visitors never contact Google)
         run: python3 tools/selfhost_fonts.py site
+      - name: New file names for each version (phones never keep an old app.js / app.css)
+        run: |
+          v=${GITHUB_SHA::8}
+          sed -i "s|href=\"app.css\"|href=\"app.css?v=$v\"|; s|src=\"app.js\"|src=\"app.js?v=$v\"|; s|href=\"fonts.css\"|href=\"fonts.css?v=$v\"|; s|src=\"vendor/manu-viewer.js\"|src=\"vendor/manu-viewer.js?v=$v\"|" site/index.html
+          grep -o 'app\.js?v=[a-f0-9]*' site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
