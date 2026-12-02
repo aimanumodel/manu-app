@@ -1,0 +1,16 @@
+node_modules/
+cmp/
+figma-ref/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+voice-cache/
+public/voice/made.json
+tools/.script.bundle.mjs
+PROGRESS.md
+# Sketchfab Standard licence: the file may not be shared (keep your own copy for the Mac demo)
+public/models/kia.glb
+dist/models/kia.glb

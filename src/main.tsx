@@ -1,0 +1,97 @@
+import { createRoot } from "react-dom/client";
+import { useEffect } from "react";
+import { SCREENS } from "./screens";
+import { useNavigator, FrameView, PROTO, TAPPABLE, closeTop, goBack, pressLevel, setViewDy } from "./runtime/proto";
+import { startServices, manuPoked } from "./services";
+import { startDiag } from "./runtime/diag";
+
+// Gestures: drag a sheet down to close it; swipe from the left edge to go back; Esc = back.
+let drag: { el: HTMLElement; y0: number; x0: number; kind: "sheet" | "edge"; moved: boolean } | null = null;
+addEventListener("pointerdown", e => {
+  const t = e.target as HTMLElement; if (!t.closest) return;
+  const dev = document.getElementById("device")!.getBoundingClientRect(), fit = dev.width / 390;
+  const sheet = t.closest('[data-name="Sheet"]') as HTMLElement | null;
+  if (sheet && !t.closest("input, textarea") && (e.clientY - sheet.getBoundingClientRect().top) / fit < 90) drag = { el: sheet, y0: e.clientY, x0: e.clientX, kind: "sheet", moved: false };
+  else if ((e.clientX - dev.left) / fit < 22 && t.closest(".screen-canvas")) drag = { el: t.closest(".screen-layer") as HTMLElement, y0: e.clientY, x0: e.clientX, kind: "edge", moved: false };
+}, true);
+addEventListener("pointermove", e => {
+  if (!drag) return;
+  if (drag.kind === "sheet") { const dy = Math.max(0, e.clientY - drag.y0); if (dy > 4) { drag.moved = true; drag.el.style.transition = "none"; drag.el.style.translate = `0 ${dy}px`; } }
+  else { const dx = Math.max(0, e.clientX - drag.x0); if (dx > 4) { drag.moved = true; drag.el.style.transition = "none"; drag.el.style.translate = `${dx * .6}px 0`; } }
+}, true);
+addEventListener("pointerup", e => {
+  if (!drag) return; const d = drag; drag = null; if (!d.moved) return;
+  const far = d.kind === "sheet" ? e.clientY - d.y0 > 110 : e.clientX - d.x0 > 90;
+  d.el.style.transition = "translate 260ms cubic-bezier(.2,.8,.2,1)"; if (!far || d.kind === "edge") d.el.style.translate = "";
+  setTimeout(() => { d.el.style.transition = ""; }, 280);
+  if (far) { if (d.kind === "sheet") closeTop(); else goBack(); }
+  // swallow the click that ends a drag
+  const swallow = (ev: Event) => { ev.stopPropagation(); ev.preventDefault(); };
+  addEventListener("click", swallow, { capture: true, once: true }); setTimeout(() => removeEventListener("click", swallow, { capture: true }), 60);
+}, true);
+addEventListener("keydown", e => { if (e.key === "Escape") goBack(); });
+addEventListener("dragstart", e => e.preventDefault()); // pictures are not draggable (it would cancel swipes)
+
+// Press feedback on every tappable layer (also the ones with in-screen behaviour: chips, toggles, options),
+// and a little bounce when you poke Manu.
+let pressed: HTMLElement | null = null;
+const release = () => { pressed?.classList.remove("is-pressed"); pressed = null; };
+addEventListener("pointerdown", e => {
+  const t = e.target as HTMLElement; if (!t.closest || t.classList.contains("hotspot") || !t.closest(".screen-canvas")) return;
+  const el = t.closest(TAPPABLE) as HTMLElement | null; if (el) { pressed = el; el.style.setProperty("--press", pressLevel(el)); el.classList.add("is-pressed"); }
+}, true);
+addEventListener("pointerup", release, true); addEventListener("pointercancel", release, true);
+addEventListener("click", e => {
+  const orb = (e.target as HTMLElement).closest?.('[data-name^="Manu"]') as HTMLElement | null;
+  if (!orb || orb.closest(TAPPABLE)) return;
+  orb.classList.remove("orb-poke"); void orb.offsetWidth; orb.classList.add("orb-poke");
+  manuPoked(); // Manu answers the touch: says the line again, or listens
+  try { navigator.vibrate?.(12); } catch { /* */ }
+}, true);
+
+// Start frame: #id in the address (e.g. #10), otherwise the first-time flow (01 · Splash).
+const startId = () => { const h = decodeURIComponent(location.hash.slice(1)); return SCREENS[h] ? h : "01"; };
+
+function App() {
+  const { nav, run, goto, back } = useNavigator(startId());
+  const top = nav.overlays.length ? nav.overlays[nav.overlays.length - 1] : nav.base[nav.base.length - 1];
+  const current = nav.base[nav.base.length - 1];
+  useEffect(() => { const want = "#" + current.id; if (location.hash !== want) history.replaceState(history.state, "", want); }, [current.id]);
+  // Browser / Android back = the app's Back: one "trap" history entry, re-armed after every back.
+  useEffect(() => { try { history.replaceState({ manuBase: 1 }, "", location.hash); history.pushState({ manuTrap: 1 }, "", location.hash); } catch { /* */ } }, []);
+  useEffect(() => {
+    const onPop = () => {
+      if (history.state?.manuBase) back();          // browser / Android back button
+      else { const id = startId(); if (id !== current.id) goto(id); } // address typed by hand
+      try { history.pushState({ manuTrap: 1 }, "", "#" + current.id); } catch { /* */ }
+    };
+    addEventListener("popstate", onPop); return () => removeEventListener("popstate", onPop);
+  });
+  (window as unknown as { __manu: object }).__manu = { top: top.id, base: nav.base.map(l => l.id), overlays: nav.overlays.map(l => l.id) };
+  const layers = [current, ...nav.overlays];
+  // leaving screens sit under the new one; a sheet closing sits on top; a sheet left by navigating fades under the new screen
+  const leavingUnder = nav.leaving.filter(l => !l.overlay || l.under), leavingOver = nav.leaving.filter(l => l.overlay && !l.under);
+  const render = (l: typeof current, leaving = false) => {
+    const C = SCREENS[l.id];
+    return <FrameView key={l.key} layer={l} active={!leaving && l.key === top.key} run={run}>{C ? <C /> : null}</FrameView>;
+  };
+  return <>{leavingUnder.map(l => render(l, true))}{layers.map(l => render(l))}{leavingOver.map(l => render(l, true))}</>;
+}
+void PROTO;
+// Fit the 390 x 844 phone into any window (desktop frame, or full screen on a phone)
+// On a real phone the app fills the screen at its real proportions: the width is the phone's width (390 Figma points),
+// a taller phone gets a taller view (the bottom of each screen moves down), a shorter one is scaled to fit its height.
+// The phone's own status bar and home bar replace the drawn ones (9:41).
+const fit = () => {
+  const phone = innerWidth <= 520, m = phone ? 0 : 48, h = (window.visualViewport?.height || innerHeight), de = document.documentElement;
+  de.classList.toggle("is-phone", phone);
+  let s: number, vh = 844;
+  if (phone) { s = innerWidth / 390; vh = h / s; if (vh < 844) { s = h / 844; vh = 844; } }
+  else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
+  de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px");
+  setViewDy(vh - 844);
+};
+window.visualViewport?.addEventListener("resize", fit);
+addEventListener("resize", fit); fit();
+createRoot(document.getElementById("device")!).render(<App />);
+startDiag(); startServices(); // ESP32 bridge, AI and voice on the Mac: all optional, the app works without them

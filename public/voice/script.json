@@ -1,0 +1,865 @@
+{
+ "lines": [
+  {
+   "car": "tesla",
+   "screen": "12",
+   "id": "APP_12_listen",
+   "text": "I am listening.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "14",
+   "id": "APP_14_tyre",
+   "text": "Tyre pressure warning. A tyre is out of range. If the icon flashes, the tyre pressure monitoring system has a fault: contact Tesla.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "15",
+   "id": "APP_15_tyre_short",
+   "text": "Tyre pressure is off. Check it soon. Flashing means a system fault.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "16",
+   "id": "APP_16_fallback",
+   "text": "This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "18",
+   "id": "APP_18_tyre",
+   "text": "Tyre pressure. A tyre is out of range. If the icon flashes, the pressure monitoring system has a fault: contact Tesla.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "22",
+   "id": "APP_22_limit1",
+   "text": "Keep your hands on the wheel. Autosteer is a hands-on feature. Keep your hands on the steering wheel at all times.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "23",
+   "id": "APP_23_limit2",
+   "text": "It can switch off by itself. If Autosteer cannot keep going, it hands the wheel back to you with a chime.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "24",
+   "id": "APP_24_limit3",
+   "text": "It does not see everything. Autosteer may not work as intended with unclear lane markings or poor visibility.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "26",
+   "id": "APP_26_plain",
+   "text": "It may not work when the lane lines are unclear or you cannot see well. Watch the road.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "27",
+   "id": "APP_27_right",
+   "text": "Exactly. When it cannot keep going, it hands the wheel back to you.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "28",
+   "id": "APP_28_drive",
+   "text": "Eyes on the road. I talk from the windscreen. Say “Hey Manu” when you need me.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "30",
+   "id": "APP_30_fading",
+   "text": "Lines are fading. Get ready to steer.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "31",
+   "id": "APP_31_takeover",
+   "text": "Take the wheel now.",
+   "tone": "high"
+  },
+  {
+   "car": "tesla",
+   "screen": "32",
+   "id": "APP_32_steering",
+   "text": "You have the wheel. Autosteer is off. You are steering.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "33",
+   "id": "APP_33_done",
+   "text": "Nice drive. Tap the keychain on my base to save this page.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "34",
+   "id": "APP_34_saved",
+   "text": "Saved to your keychain. Next time you rent a Model Y, I already know you.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "36",
+   "id": "APP_36_handback",
+   "text": "When Autosteer cannot keep going (faded lines, a sharp bend, bad weather) or you cancel it, a chime sounds and the steering-wheel icon turns grey or disappears. Hands already on the wheel: just keep steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "40",
+   "id": "APP_40_belt",
+   "text": "Seat belt. A seat belt for an occupied seat is not fastened. Fasten it before you drive.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "41",
+   "id": "APP_41_autosteer",
+   "text": "Grey: available but not steering. Blue: Autosteer is steering, and the lane edges show in blue.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "42",
+   "id": "APP_42_brake",
+   "text": "Brake system. Shown at any time other than briefly at start-up: a brake system fault, or low brake fluid. Contact Tesla immediately.",
+   "tone": "high"
+  },
+  {
+   "car": "tesla",
+   "screen": "43",
+   "id": "APP_43_abs",
+   "text": "ABS. Lit at any other time than start-up: the ABS has a fault and is not working. The brakes still work, but stopping distances may be longer.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "44",
+   "id": "APP_44_hold",
+   "text": "Vehicle Hold is actively applying the brakes. Nothing is wrong.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "52",
+   "id": "APP_52_word",
+   "text": "Tesla calls this Assisted Driving; older cars say Autopilot. Neither name means the car drives itself: none of these features make Model Y fully autonomous. Hands on, eyes on.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "53",
+   "id": "APP_53_offtopic",
+   "text": "I cannot answer that. I only explain this car’s driver assistance, from the owner’s manual.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "03",
+   "id": "APP_03_hello",
+   "text": "Hi, I am Manu. I explain your car’s driver assistance before you drive. You drive.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "03r",
+   "id": "APP_03r_welcome",
+   "text": "Welcome back. Same car as last time? Your choices are saved.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "09",
+   "id": "APP_09_ready",
+   "text": "You are ready. Tap the keychain on me in the car.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "12b",
+   "id": "APP_12b_again",
+   "text": "Sorry, I did not catch that. Try again when it is a little quieter, or keep the question short.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "13b",
+   "id": "APP_13b_noconn",
+   "text": "I could not load the Model Y manual. I never answer without the manual.",
+   "tone": "low"
+  },
+  {
+   "car": "tesla",
+   "screen": "14b",
+   "id": "APP_14b_handsoff",
+   "text": "Short answer: no. Keep your hands on the wheel and your eyes on the road. If Autosteer cannot keep going, it chimes and hands the wheel back to you.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "14c",
+   "id": "APP_14c_blue",
+   "text": "Autosteer is steering and can see the lane. The lane edges and the steering-wheel icon turn blue. If the icon turns grey or disappears, you are steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "tesla",
+   "screen": "31n",
+   "id": "APP_31n_stop",
+   "text": "You did not take the wheel. Assisted Driving disengages and is unavailable for the rest of the drive.",
+   "tone": "high"
+  },
+  {
+   "car": "tesla",
+   "screen": "55b",
+   "id": "APP_55b_last",
+   "text": "That was the last check in the manual. This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "12",
+   "id": "APP_12_listen_volvo",
+   "text": "I am listening.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "16",
+   "id": "APP_16_fallback_volvo",
+   "text": "This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "22",
+   "id": "APP_22_limit1_volvo",
+   "text": "Keep your hands on the wheel. Pilot Assist can guide your steering, but you are still required to keep your hands on the steering wheel.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "23",
+   "id": "APP_23_limit2_volvo",
+   "text": "It can switch off by itself. Pilot Assist steers only when the car can identify its position on the road.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "24",
+   "id": "APP_24_limit3_volvo",
+   "text": "It does not see everything. A stopped vehicle in your lane is a collision risk that requires you to act by braking or steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "26",
+   "id": "APP_26_plain_volvo",
+   "text": "It may not stop for a car standing in your lane. You must brake or steer.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "27",
+   "id": "APP_27_right_volvo",
+   "text": "Exactly. When it cannot keep going, it hands the wheel back to you.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "28",
+   "id": "APP_28_drive_volvo",
+   "text": "Eyes on the road. I talk from the windscreen. Say “Hey Manu” when you need me.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "30",
+   "id": "APP_30_fading_volvo",
+   "text": "Lines are fading. Get ready to steer.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "31",
+   "id": "APP_31_takeover_volvo",
+   "text": "Take the wheel now.",
+   "tone": "high"
+  },
+  {
+   "car": "volvo",
+   "screen": "32",
+   "id": "APP_32_steering_volvo",
+   "text": "You have the wheel. Pilot Assist is off. You are steering.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "33",
+   "id": "APP_33_done_volvo",
+   "text": "Nice drive. Tap the keychain on my base to save this page.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "34",
+   "id": "APP_34_saved_volvo",
+   "text": "Saved to your keychain. Next time you rent a EX30, I already know you.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "36",
+   "id": "APP_36_handback_volvo",
+   "text": "Pilot Assist steers only when the car can identify its position on the road. When it cannot, it asks you to actively drive the car. If you do not respond, the car can make a controlled stop with the hazard lights on. Hands already on the wheel: just keep steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "52",
+   "id": "APP_52_word_volvo",
+   "text": "Volvo calls it Pilot Assist. It guides your steering, but you are responsible for all decision-making, actions and responses that are part of driving. Hands on, eyes on.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "53",
+   "id": "APP_53_offtopic_volvo",
+   "text": "I cannot answer that. I only explain this car’s driver assistance, from the owner’s manual.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "03",
+   "id": "APP_03_hello_volvo",
+   "text": "Hi, I am Manu. I explain your car’s driver assistance before you drive. You drive.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "03r",
+   "id": "APP_03r_welcome_volvo",
+   "text": "Welcome back. Same car as last time? Your choices are saved.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "09",
+   "id": "APP_09_ready_volvo",
+   "text": "You are ready. Tap the keychain on me in the car.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "12b",
+   "id": "APP_12b_again_volvo",
+   "text": "Sorry, I did not catch that. Try again when it is a little quieter, or keep the question short.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "13b",
+   "id": "APP_13b_noconn_volvo",
+   "text": "I could not load the EX30 manual. I never answer without the manual.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "14b",
+   "id": "APP_14b_handsoff_volvo",
+   "text": "Short answer: no. Keep your hands on the wheel and your eyes on the road. Pilot Assist can guide your steering, but you are still required to keep your hands on the steering wheel.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "31n",
+   "id": "APP_31n_stop_volvo",
+   "text": "You did not take the wheel. The car can make a controlled stop, with the hazard lights on.",
+   "tone": "high"
+  },
+  {
+   "car": "volvo",
+   "screen": "55b",
+   "id": "APP_55b_last_volvo",
+   "text": "That was the last check in the manual. This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "volvo",
+   "screen": "54.1",
+   "id": "APP_54_1_volvo",
+   "text": "What it is. Pilot Assist can guide your steering, but you are still required to keep your hands on the steering wheel. You are responsible for all decision-making, actions and responses that are part of driving.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "54.2",
+   "id": "APP_54_2_volvo",
+   "text": "Where and how fast. The target speed is 30 to 150 km/h. Below 30 km/h it works only when you follow a vehicle. It gives steering help only when the car can identify its position on the road.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "54.3",
+   "id": "APP_54_3_volvo",
+   "text": "Hands on the wheel. Keep your hands on the steering wheel. The car requests you to actively drive it. Pilot Assist can guide your steering. It does not take your place as the driver.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "54.4",
+   "id": "APP_54_4_volvo",
+   "text": "If you do not respond. If you do not respond, the car can make a controlled stop, with the hazard lights on. Take the wheel as soon as the car asks you to.",
+   "tone": "medium"
+  },
+  {
+   "car": "volvo",
+   "screen": "54.5",
+   "id": "APP_54_5_volvo",
+   "text": "What it can miss. A stopped vehicle in your lane is a collision risk that requires you to act by braking or steering. Be ready to brake or steer yourself.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "12",
+   "id": "APP_12_listen_kia",
+   "text": "I am listening.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "16",
+   "id": "APP_16_fallback_kia",
+   "text": "This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "22",
+   "id": "APP_22_limit1_kia",
+   "text": "Keep your hands on the wheel. Highway Driving Assist warns “Keep hands on steering wheel”. If you ignore it, HDA is cancelled.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "23",
+   "id": "APP_23_limit2_kia",
+   "text": "It can switch off by itself. If you ignore the hands-off warning, HDA (Highway Driving Assist) is cancelled.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "24",
+   "id": "APP_24_limit3_kia",
+   "text": "It does not see everything. Highway Driving Assist needs map data and GPS, and works only on the main roads of motorways.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "26",
+   "id": "APP_26_plain_kia",
+   "text": "It works only on motorways, with map data and GPS. Watch the road yourself.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "27",
+   "id": "APP_27_right_kia",
+   "text": "Exactly. When it cannot keep going, it hands the wheel back to you.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "28",
+   "id": "APP_28_drive_kia",
+   "text": "Eyes on the road. I talk from the windscreen. Say “Hey Manu” when you need me.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "30",
+   "id": "APP_30_fading_kia",
+   "text": "Lines are fading. Get ready to steer.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "31",
+   "id": "APP_31_takeover_kia",
+   "text": "Take the wheel now.",
+   "tone": "high"
+  },
+  {
+   "car": "kia",
+   "screen": "32",
+   "id": "APP_32_steering_kia",
+   "text": "You have the wheel. HDA is off. You are steering.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "33",
+   "id": "APP_33_done_kia",
+   "text": "Nice drive. Tap the keychain on my base to save this page.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "34",
+   "id": "APP_34_saved_kia",
+   "text": "Saved to your keychain. Next time you rent a EV3, I already know you.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "36",
+   "id": "APP_36_handback_kia",
+   "text": "If you ignore “Keep hands on steering wheel”, the message “HDA (Highway Driving Assist) system. canceled” appears. HDA does not operate at interchanges or junctions. Hands already on the wheel: just keep steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "52",
+   "id": "APP_52_word_kia",
+   "text": "Kia calls it Highway Driving Assist (HDA). The driver should hold the responsibility to safely drive and control the vehicle. Hands on, eyes on.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "53",
+   "id": "APP_53_offtopic_kia",
+   "text": "I cannot answer that. I only explain this car’s driver assistance, from the owner’s manual.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "03",
+   "id": "APP_03_hello_kia",
+   "text": "Hi, I am Manu. I explain your car’s driver assistance before you drive. You drive.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "03r",
+   "id": "APP_03r_welcome_kia",
+   "text": "Welcome back. Same car as last time? Your choices are saved.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "09",
+   "id": "APP_09_ready_kia",
+   "text": "You are ready. Tap the keychain on me in the car.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "12b",
+   "id": "APP_12b_again_kia",
+   "text": "Sorry, I did not catch that. Try again when it is a little quieter, or keep the question short.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "13b",
+   "id": "APP_13b_noconn_kia",
+   "text": "I could not load the EV3 manual. I never answer without the manual.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "14b",
+   "id": "APP_14b_handsoff_kia",
+   "text": "Short answer: no. Keep your hands on the wheel and your eyes on the road. If you ignore the “Keep hands on steering wheel” warning, HDA is cancelled.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "31n",
+   "id": "APP_31n_stop_kia",
+   "text": "You did not take the wheel. HDA is cancelled. With Emergency Stop fitted, the car makes an emergency stop.",
+   "tone": "high"
+  },
+  {
+   "car": "kia",
+   "screen": "55b",
+   "id": "APP_55b_last_kia",
+   "text": "That was the last check in the manual. This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "kia",
+   "screen": "54.1",
+   "id": "APP_54_1_kia",
+   "text": "What it is. Highway Driving Assist detects lanes and vehicles ahead, and helps maintain the distance from the vehicle ahead. The driver should hold the responsibility to safely drive and control the vehicle.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "54.2",
+   "id": "APP_54_2_kia",
+   "text": "Where it works. It operates on main roads of motorways, and does not operate on interchanges or junctions. Lane Keeping Assist works from 55 to 210 km/h.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "54.3",
+   "id": "APP_54_3_kia",
+   "text": "Hands on the wheel. With your hands off, it warns “Keep hands on steering wheel”. If you ignore it: “HDA (Highway Driving Assist) system. canceled”.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "54.4",
+   "id": "APP_54_4_kia",
+   "text": "If you do not respond. HDA is cancelled. With Emergency Stop fitted, the car makes an emergency stop and must be restarted before HDA works again. Take the wheel as soon as the warning shows.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "54.5",
+   "id": "APP_54_5_kia",
+   "text": "What it can miss. Covered or damaged lane markings, construction areas, tollgates, a vehicle close ahead, map errors or no GPS in tunnels, and roads with no centre median. Do not solely rely on Lane Keeping Assist.",
+   "tone": "medium"
+  },
+  {
+   "car": "kia",
+   "screen": "54.6",
+   "id": "APP_54_6_kia",
+   "text": "Driver camera. If an in-cabin camera is fitted and cannot detect the driver, operation of Highway Driving Assist is limited. Keep your eyes on the road.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "12",
+   "id": "APP_12_listen_byd",
+   "text": "I am listening.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "16",
+   "id": "APP_16_fallback_byd",
+   "text": "This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "22",
+   "id": "APP_22_limit1_byd",
+   "text": "Keep your hands on the wheel. When ICC is enabled, the driver must always hold the steering wheel and control the vehicle when necessary.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "23",
+   "id": "APP_23_limit2_byd",
+   "text": "It can switch off by itself. With your hands off the wheel for too long, ICC is deactivated after prompting you to take control.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "24",
+   "id": "APP_24_limit3_byd",
+   "text": "It does not see everything. ICC may not identify stationary or slow-moving vehicles, and cannot identify pedestrians or oncoming vehicles.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "26",
+   "id": "APP_26_plain_byd",
+   "text": "It may not see a stopped or slow car. You must brake yourself.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "27",
+   "id": "APP_27_right_byd",
+   "text": "Exactly. When it cannot keep going, it hands the wheel back to you.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "28",
+   "id": "APP_28_drive_byd",
+   "text": "Eyes on the road. I talk from the windscreen. Say “Hey Manu” when you need me.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "30",
+   "id": "APP_30_fading_byd",
+   "text": "Lines are fading. Get ready to steer.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "31",
+   "id": "APP_31_takeover_byd",
+   "text": "Take the wheel now.",
+   "tone": "high"
+  },
+  {
+   "car": "byd",
+   "screen": "32",
+   "id": "APP_32_steering_byd",
+   "text": "You have the wheel. ICC is off. You are steering.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "33",
+   "id": "APP_33_done_byd",
+   "text": "Nice drive. Tap the keychain on my base to save this page.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "34",
+   "id": "APP_34_saved_byd",
+   "text": "Saved to your keychain. Next time you rent a SEAL U, I already know you.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "36",
+   "id": "APP_36_handback_byd",
+   "text": "With your hands off the wheel for too long, the system is deactivated after prompting you to take control of the vehicle. ICC cannot be used in a sharp or continuous turn. Hands already on the wheel: just keep steering.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "52",
+   "id": "APP_52_word_byd",
+   "text": "BYD calls it Intelligent Cruise Control (ICC). ICC is only for driver assistance. The driver is fully responsible for maintaining driving safety. Hands on, eyes on.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "53",
+   "id": "APP_53_offtopic_byd",
+   "text": "I cannot answer that. I only explain this car’s driver assistance, from the owner’s manual.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "03",
+   "id": "APP_03_hello_byd",
+   "text": "Hi, I am Manu. I explain your car’s driver assistance before you drive. You drive.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "03r",
+   "id": "APP_03r_welcome_byd",
+   "text": "Welcome back. Same car as last time? Your choices are saved.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "09",
+   "id": "APP_09_ready_byd",
+   "text": "You are ready. Tap the keychain on me in the car.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "12b",
+   "id": "APP_12b_again_byd",
+   "text": "Sorry, I did not catch that. Try again when it is a little quieter, or keep the question short.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "13b",
+   "id": "APP_13b_noconn_byd",
+   "text": "I could not load the SEAL U manual. I never answer without the manual.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "14b",
+   "id": "APP_14b_handsoff_byd",
+   "text": "Short answer: no. Keep your hands on the wheel and your eyes on the road. When ICC is enabled, the driver must always hold the steering wheel.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "31n",
+   "id": "APP_31n_stop_byd",
+   "text": "You did not take the wheel. The system is deactivated after prompting you to take control. No controlled stop is described.",
+   "tone": "high"
+  },
+  {
+   "car": "byd",
+   "screen": "55b",
+   "id": "APP_55b_last_byd",
+   "text": "That was the last check in the manual. This information is not included in the manual. Please ask staff.",
+   "tone": "low"
+  },
+  {
+   "car": "byd",
+   "screen": "54.1",
+   "id": "APP_54_1_byd",
+   "text": "What it is. Intelligent Cruise Control integrates ACC and lane centering control (LCC). It helps to control the vehicle both longitudinally and transversely. ACC is a comfort system rather than a safety system, obstacle detector or collision warning system.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.2",
+   "id": "APP_54_2_byd",
+   "text": "Where and how fast. ICC works from 0 to 120 km/h, on highways and roads in good conditions, rather than on complex urban or meandering roads. ICC starts only when two-way lane lines are clear and the car is at the centre of the lane. With no lane lines it works as ACC only.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.3",
+   "id": "APP_54_3_byd",
+   "text": "Hands on the wheel. When the function is enabled, the driver must always hold the steering wheel and control the vehicle when necessary. The manual does not say how hands on the wheel are detected.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.4",
+   "id": "APP_54_4_byd",
+   "text": "If you do not respond. With your hands off the wheel for too long, the system is deactivated after prompting you to take control of the vehicle. No controlled stop is described. Take the wheel when prompted.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.5",
+   "id": "APP_54_5_byd",
+   "text": "Stop and go. After a stop behind a vehicle, it drives on by itself only if the stop is under 30 seconds. From 30 seconds to 3 minutes, press the accelerator or pull up the lever. Watch the road when the queue moves.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.6",
+   "id": "APP_54_6_byd",
+   "text": "What it can miss. ACC may not identify stationary or slow-moving vehicles, the end of traffic, toll booths or bicycles, and it cannot identify pedestrians or oncoming vehicles. If the car ahead brakes or stops suddenly, ACC may react late or not at all, and there will be no take over request.",
+   "tone": "medium"
+  },
+  {
+   "car": "byd",
+   "screen": "54.7",
+   "id": "APP_54_7_byd",
+   "text": "When not to use it. Do not use ICC on winding roads with sharp turns, icy and slippery bends, or in dense fog, heavy rain or heavy snow. ICC cannot be used in a sharp or continuous turn.",
+   "tone": "medium"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+/* Geist and Newsreader for phones and PCs that do not have them installed.
+   server/manu_server.py replaces this file with the fonts it finds on the Mac (~/Library/Fonts, /Library/Fonts);
+   or put the font files in public/fonts/ and list them here with @font-face. */
