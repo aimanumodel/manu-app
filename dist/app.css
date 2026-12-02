@@ -207,7 +207,7 @@ html.is-phone * { -webkit-tap-highlight-color: transparent; }
 /* the 3D viewer takes drags and pinches itself (no page scroll or browser zoom) */
 .screen-layer canvas:not(.drive-canvas) { touch-action: none; }
 
-#diag { position: fixed; left: 8px; right: 8px; top: 60px; z-index: 9999; background: rgba(0,0,0,.85); color: #9f9; font: 11px/1.35 ui-monospace, Menlo, monospace; white-space: pre-wrap; padding: 8px; border-radius: 8px; pointer-events: none; }
+#diag { position: fixed; left: 8px; right: 8px; top: 120px; z-index: 9999; background: rgba(0,0,0,.88); color: #9f9; font: 12px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; padding: 10px; border-radius: 10px; pointer-events: auto; }
 
 /* ---------- steady on a phone: no page bounce, no double-tap or pinch zoom of the page, no long-press callouts ---------- */
 html.is-phone { touch-action: manipulation; }

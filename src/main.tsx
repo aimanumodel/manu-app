@@ -90,7 +90,9 @@ const screenHeight = () => Math.max(innerHeight, probe.getBoundingClientRect().h
 // Is the page drawn under the phone's status bar (then the design keeps its own status-bar space) or below it
 // (browser, or a Home Screen app with an opaque status bar: then the design's status-bar strip is cut off)?
 const STATUS_CROP = 40; // Figma points of the drawn status bar (50) that are not needed below a real one
-const underStatusBar = () => parseFloat(getComputedStyle(probe).paddingTop) > 0;
+// iOS 26 Home Screen apps report a top inset of 0 even when drawn under the status bar: never cut the strip there
+const standaloneApp = () => matchMedia("(display-mode: standalone)").matches || !!(navigator as unknown as { standalone?: boolean }).standalone;
+const underStatusBar = () => standaloneApp() || parseFloat(getComputedStyle(probe).paddingTop) > 0;
 const fit = () => {
   const phone = Math.min(innerWidth, screen.width) <= 520, m = phone ? 0 : 48, h = phone ? screenHeight() : innerHeight, de = document.documentElement;
   de.classList.toggle("is-phone", phone);
