@@ -109,6 +109,16 @@ const fit = () => {
   setViewDy(vh - 844);
 };
 addEventListener("orientationchange", () => setTimeout(fit, 300));
+// Always the newest version: a Home Screen app may keep an old page for a while. The publish workflow writes the version
+// into <html data-build> and version.txt; if they differ, load the page again under a new address (never from the cache).
+(() => {
+  const mine = document.documentElement.dataset.build; if (!mine || location.protocol !== "https:") return;
+  fetch(`version.txt?t=${Date.now()}`, { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(v => {
+    v = v.trim(); if (!v || v === mine || sessionStorage.getItem("manu.reloaded") === v) return;
+    sessionStorage.setItem("manu.reloaded", v);
+    location.replace(`${location.pathname}?v=${v}${location.hash}`);
+  }).catch(() => { /* offline: keep this version */ });
+})();
 // The page itself never stays scrolled (iOS may nudge it, e.g. to show a text field above the keyboard)
 const typing = () => document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
 addEventListener("scroll", () => { if ((scrollX || scrollY) && !typing()) scrollTo(0, 0); }, { passive: true });

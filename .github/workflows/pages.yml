@@ -33,7 +33,9 @@ jobs:
         run: |
           v=${GITHUB_SHA::8}
           sed -i "s|href=\"app.css\"|href=\"app.css?v=$v\"|; s|src=\"app.js\"|src=\"app.js?v=$v\"|; s|href=\"fonts.css\"|href=\"fonts.css?v=$v\"|; s|src=\"vendor/manu-viewer.js\"|src=\"vendor/manu-viewer.js?v=$v\"|" site/index.html
-          grep -o 'app\.js?v=[a-f0-9]*' site/index.html
+          sed -i "s|<html lang=\"en\">|<html lang=\"en\" data-build=\"$v\">|" site/index.html
+          echo "$v" > site/version.txt
+          grep -o 'app\.js?v=[a-f0-9]*\|data-build="[a-f0-9]*"' site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
