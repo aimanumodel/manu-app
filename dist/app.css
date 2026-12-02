@@ -195,11 +195,12 @@ html.manu-listening .screen-layer:not([aria-hidden=true]) [data-orb] .orb-halo c
 @keyframes look-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
 
 /* ---------- on a real phone ---------- */
-html.is-phone, html.is-phone body { height: var(--sh, 100%); overflow: hidden; overscroll-behavior: none; background: #090e16; }
+html.is-phone, html.is-phone body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #090e16; }
 /* As tall as the real screen, not the layout viewport: iOS home-screen apps report a viewport shorter than the screen
    (without the status bar), and a box clipped to it leaves an empty band at the bottom. --sh is set in main.tsx. */
-/* absolute, not fixed: iOS clips fixed boxes to its (too short) viewport, but paints the page itself down to the bottom */
-html.is-phone #stage { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: var(--sh, 100%); }
+/* fixed, from the top of the viewport to the bottom of the screen: on iOS Home Screen apps only fixed boxes reach the
+   bottom of the screen (the page itself stops a status-bar height short) */
+html.is-phone #stage { position: fixed; top: 0; left: 0; right: 0; bottom: auto; height: var(--sh, 100%); }
 html.is-phone #device { top: var(--crop, 0px); margin-top: 0; transform-origin: 50% 0; }
 html.is-phone [data-name="Status Bar"] > *, html.is-phone [data-name="Home Indicator"] > * { visibility: hidden; } /* the phone draws its own */
 html.is-phone * { -webkit-tap-highlight-color: transparent; }

@@ -1,6 +1,6 @@
 // Self-check for real phones: errors and a short report go to the Mac (POST /api/log, printed in the Terminal window),
 // and ?debug=1 also shows them on screen. Only when the Mac serves the app (http); a public https copy sends nothing.
-export const BUILD = "2 Dec 23:45";
+export const BUILD = "2 Dec 23:55";
 const lines: string[] = [];
 function send(kind: string, msg: string) {
   const text = `[${kind}] ${msg}`.slice(0, 1500); lines.push(text); show();
@@ -35,7 +35,7 @@ function report() {
 export function startDiag() {
   // a Home Screen app on a phone: show the check by itself (temporary, while the iPhone layout is being fixed)
   const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
-  if (standalone && innerWidth <= 520) setTimeout(() => { forced = true; report(); screenCheck(); }, 1500);
+  if (standalone && innerWidth <= 520 && /check=1/.test(location.search + location.hash)) setTimeout(() => { forced = true; report(); screenCheck(); }, 1500);
   // three quick taps on the very top of the screen (the status bar) show a size report: handy in a Home Screen app
   let taps: number[] = [];
   addEventListener("touchend", e => { const t = e.changedTouches[0]; if (!t || t.clientY > 24) return;
