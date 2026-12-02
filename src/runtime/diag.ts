@@ -7,12 +7,23 @@ function send(kind: string, msg: string) {
   try { if (location.protocol === "http:") navigator.sendBeacon?.("/api/log", JSON.stringify({ text })); } catch { /* offline */ }
 }
 let box: HTMLDivElement | null = null;
+let forced = false;
 function show() {
-  if (!/debug=1/.test(location.search)) return;
+  if (!forced && !/debug=1/.test(location.search)) return;
   if (!box) { box = document.createElement("div"); box.id = "diag"; document.body.appendChild(box); }
   box.textContent = lines.join("\n");
 }
+function report() {
+  const de = document.documentElement, st = document.getElementById("stage")?.getBoundingClientRect();
+  const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as unknown as { standalone?: boolean }).standalone;
+  send("size", `build ${BUILD} | inner ${innerWidth}x${innerHeight} | screen ${screen.width}x${screen.height} | vv ${Math.round(visualViewport?.height || 0)} | standalone ${!!standalone} | --sh ${de.style.getPropertyValue("--sh")} --dh ${de.style.getPropertyValue("--dh")} --fit ${(+de.style.getPropertyValue("--fit")).toFixed(3)} | stage ${st ? Math.round(st.top) + "+" + Math.round(st.height) : "-"}`);
+}
 export function startDiag() {
+  // three quick taps on the very top of the screen (the status bar) show a size report: handy in a Home Screen app
+  let taps: number[] = [];
+  addEventListener("touchend", e => { const t = e.changedTouches[0]; if (!t || t.clientY > 24) return;
+    const now = Date.now(); taps = [...taps.filter(x => now - x < 700), now];
+    if (taps.length >= 3) { taps = []; forced = !forced; if (forced) report(); else box?.remove(), box = null; } }, { passive: true });
   addEventListener("error", e => send("error", `${e.message} @ ${(e.filename || "").split("/").pop()}:${e.lineno}`));
   addEventListener("unhandledrejection", e => send("promise", String((e as PromiseRejectionEvent).reason)));
   setTimeout(() => {

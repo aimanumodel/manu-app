@@ -103,6 +103,10 @@ const fit = () => {
   setViewDy(vh - 844);
 };
 addEventListener("orientationchange", () => setTimeout(fit, 300));
+// The page itself never stays scrolled (iOS may nudge it, e.g. to show a text field above the keyboard)
+const typing = () => document.activeElement instanceof HTMLInputElement || document.activeElement instanceof HTMLTextAreaElement;
+addEventListener("scroll", () => { if ((scrollX || scrollY) && !typing()) scrollTo(0, 0); }, { passive: true });
+addEventListener("focusout", () => setTimeout(() => { if (!typing() && (scrollX || scrollY)) scrollTo(0, 0); }, 50));
 // iOS: a pinch on the page would zoom the whole app (the 3D view handles its own pinch with pointer events)
 for (const ev of ["gesturestart", "gesturechange"]) document.addEventListener(ev, e => e.preventDefault(), { passive: false });
 // Refit only for real size changes (rotation, window), never for the keyboard or a toolbar flicker: no jumps while using it
