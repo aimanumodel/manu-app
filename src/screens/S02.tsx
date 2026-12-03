@@ -2,7 +2,7 @@
 import { A } from "../runtime/assets";
 import { useEffect, useState } from "react";
 import { own } from "./_chrome";
-import { useInstall, addToHome } from "../runtime/install";
+import { useInstall, addToHome, isPhone, ICON_ADD_LIGHT } from "../runtime/install";
 const imgStateIn = A("02/imgStateIn");
 const imgIndicators = A("02/imgIndicators");
 const imgOrb = A("02/imgOrb");
@@ -100,7 +100,10 @@ export default function Component02Welcome() {
       <WelcomeCards />
       <Btn className="absolute backdrop-blur-[10px] bg-[rgba(255,255,255,0.12)] border border-[rgba(255,255,255,0.22)] border-solid content-stretch cursor-pointer flex h-[56px] items-center justify-center left-[20px] rounded-[28px] top-[746px] w-[350px]" label="I already have a keychain" style="Secondary" />
       <Btn className="absolute bg-white content-stretch cursor-pointer flex h-[56px] items-center justify-center left-[20px] rounded-[28px] top-[678px] w-[350px]" label="Get started" />
-      {install.canAdd && <p {...own(() => { void addToHome(); })} className="-translate-x-1/2 absolute z-[5] cursor-pointer font-['Geist:Medium'] font-medium leading-none left-[195px] px-[16px] py-[8px] text-[13px] text-[rgba(255,255,255,0.72)] top-[804px] underline decoration-[rgba(255,255,255,0.3)] underline-offset-[4px] whitespace-nowrap" data-name="Add to Home Screen">Add Manu to your Home Screen</p>}
+      {install.canAdd && isPhone() && <div {...own(() => { void addToHome(); })} className="-translate-x-1/2 absolute z-[5] cursor-pointer flex gap-[8px] h-[36px] items-center left-[195px] pl-[12px] pr-[16px] rounded-[18px] top-[808px] bg-[rgba(255,255,255,0.1)] border border-[rgba(255,255,255,0.18)] border-solid backdrop-blur-[10px]" data-name="Add to Home Screen">
+        <img alt="" src={ICON_ADD_LIGHT} className="block shrink-0 size-[18px]" />
+        <p className="font-['Geist:Medium'] font-medium leading-none text-[13px] text-[#f4f6f8] whitespace-nowrap">Add Manu to your Home Screen</p>
+      </div>}
       <div className="absolute h-[34px] left-0 top-[810px] w-[390px]" data-node-id="520:3289" data-name="Home Indicator">
         <div className="absolute bg-[var(--text-primary,white)] h-[5px] left-[128px] rounded-[3px] top-[21px] w-[134px]" data-node-id="I520:3289;19:92" data-name="bar" />
       </div>

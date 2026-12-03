@@ -216,3 +216,8 @@ html.is-phone, html.is-phone body, .screen-scroll { overscroll-behavior: none; }
 html.is-phone #device { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 html.is-phone #device input, html.is-phone #device textarea { -webkit-user-select: text; user-select: text; }
 #device img { -webkit-user-drag: none; user-select: none; }
+
+/* Add to Home Screen sheet: the arrow to Safari's button bobs gently */
+.install-arrow { animation: install-bob 1.4s ease-in-out infinite; opacity: .9; }
+@keyframes install-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .install-arrow { animation: none; } }
