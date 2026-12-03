@@ -1,6 +1,8 @@
 // Figma frame 520:3271 · "02 · Welcome" — generated from Figma (get_design_context), kept verbatim.
 import { A } from "../runtime/assets";
 import { useEffect, useState } from "react";
+import { own } from "./_chrome";
+import { useInstall, addToHome } from "../runtime/install";
 const imgStateIn = A("02/imgStateIn");
 const imgIndicators = A("02/imgIndicators");
 const imgOrb = A("02/imgOrb");
@@ -72,6 +74,7 @@ function WelcomeCards() {
 }
 
 export default function Component02Welcome() {
+  const install = useInstall();
   return (
     <div className="relative size-full" data-node-id="520:3271" style={{ backgroundImage: "linear-gradient(180deg, rgb(9, 14, 22) 0%, rgb(17, 27, 40) 42%, rgb(37, 55, 74) 74%, rgb(92, 116, 135) 100%)" }} data-name="02 · Welcome">
       <GlowBreathe className="absolute left-[-25px] size-[440px] top-[79px]" />
@@ -97,6 +100,7 @@ export default function Component02Welcome() {
       <WelcomeCards />
       <Btn className="absolute backdrop-blur-[10px] bg-[rgba(255,255,255,0.12)] border border-[rgba(255,255,255,0.22)] border-solid content-stretch cursor-pointer flex h-[56px] items-center justify-center left-[20px] rounded-[28px] top-[746px] w-[350px]" label="I already have a keychain" style="Secondary" />
       <Btn className="absolute bg-white content-stretch cursor-pointer flex h-[56px] items-center justify-center left-[20px] rounded-[28px] top-[678px] w-[350px]" label="Get started" />
+      {install.canAdd && <p {...own(() => { void addToHome(); })} className="-translate-x-1/2 absolute z-[5] cursor-pointer font-['Geist:Medium'] font-medium leading-none left-[195px] px-[16px] py-[8px] text-[13px] text-[rgba(255,255,255,0.72)] top-[804px] underline decoration-[rgba(255,255,255,0.3)] underline-offset-[4px] whitespace-nowrap" data-name="Add to Home Screen">Add Manu to your Home Screen</p>}
       <div className="absolute h-[34px] left-0 top-[810px] w-[390px]" data-node-id="520:3289" data-name="Home Indicator">
         <div className="absolute bg-[var(--text-primary,white)] h-[5px] left-[128px] rounded-[3px] top-[21px] w-[134px]" data-node-id="I520:3289;19:92" data-name="bar" />
       </div>

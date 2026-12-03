@@ -4,6 +4,7 @@ import { SCREENS } from "./screens";
 import { useNavigator, FrameView, PROTO, TAPPABLE, closeTop, goBack, pressLevel, setViewDy } from "./runtime/proto";
 import { startServices, manuPoked } from "./services";
 import { startDiag } from "./runtime/diag";
+import { startInstall, InstallLayer } from "./runtime/install";
 
 // Gestures: drag a sheet down to close it; swipe from the left edge to go back; Esc = back.
 let drag: { el: HTMLElement; y0: number; x0: number; kind: "sheet" | "edge"; moved: boolean } | null = null;
@@ -75,7 +76,7 @@ function App() {
     const C = SCREENS[l.id];
     return <FrameView key={l.key} layer={l} active={!leaving && l.key === top.key} run={run}>{C ? <C /> : null}</FrameView>;
   };
-  return <>{leavingUnder.map(l => render(l, true))}{layers.map(l => render(l))}{leavingOver.map(l => render(l, true))}</>;
+  return <>{leavingUnder.map(l => render(l, true))}{layers.map(l => render(l))}{leavingOver.map(l => render(l, true))}<InstallLayer /></>;
 }
 void PROTO;
 // Fit the 390 x 844 phone into any window (desktop frame, or full screen on a phone)
@@ -134,4 +135,4 @@ const refit = () => { clearTimeout(fitT); fitT = window.setTimeout(() => {
 
 addEventListener("resize", refit); fit(); lastW = innerWidth; lastH = innerHeight;
 createRoot(document.getElementById("device")!).render(<App />);
-startDiag(); startServices(); // ESP32 bridge, AI and voice on the Mac: all optional, the app works without them
+startDiag(); startInstall(); startServices(); // ESP32 bridge, AI and voice on the Mac: all optional, the app works without them
