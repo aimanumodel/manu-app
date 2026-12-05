@@ -5,6 +5,7 @@ import { useSyncExternalStore } from "react";
 import { reply, type Level, type Reply } from "./brain";
 import { getVars } from "../runtime/store";
 import { lineOf } from "./voice";
+import { getStatus, getManu } from "./bridge";
 
 export type Msg = { id: number; me: true; text: string } | { id: number; me: false; r: Reply; open: boolean; asked: string };
 let msgs: Msg[] = [], thinking = false, n = 0;
@@ -15,9 +16,15 @@ export const useThinking = () => useSyncExternalStore(cb => { subs.add(cb); retu
 
 const LEVEL: Record<string, Level> = { "Everything, slowly": "beginner", "Step by step": "some", "Only what is different": "expert" };
 export function context() {
+  const iconLine = (s: string) => lineOf(s)?.text;
+  if (getStatus().page) {                 // linked: exactly what Manu's page uses, so the app shows what Manu says
+    const m = getManu(), known = m.known || "first";   // Manu's own defaults: Model Y, first car with assistance
+    const level = (["beginner", "some", "expert"].includes(String(m.level)) ? m.level : known === "first" ? "beginner" : "some") as Level;
+    return { car: m.demo || "tesla", known, level, iconLine };
+  }
   const v = getVars(), known = String(v["car/key"] || "first");
   const level = LEVEL[String(v["pref/exp"])] || (known === "first" ? "beginner" : "some");
-  return { car: String(v["today/key"] || "tesla"), known, level, iconLine: (s: string) => lineOf(s)?.text };
+  return { car: String(v["today/key"] || "tesla"), known, level, iconLine };
 }
 /** Ask Manu: the question shows at once, Manu's answer a moment later (as if it thinks). */
 export function chatAsk(text: string) {
