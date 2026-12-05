@@ -5,6 +5,7 @@ import { useVar, setVar, usePref } from "../runtime/store";
 import { BG, StatusBar, HomeIndicator, TopBack, TabBar, Eyebrow, Glass } from "./_chrome";
 import { LangChip, RadioRow, RowDivider, Switch } from "./S06";
 import { imgNfc18 } from "./S33";
+import { ManuSection } from "./_manu";
 import { CARS, CAR_KEYS, setKnown, type KnownKey } from "../data/cars";
 // Car you know: the four demo cars of frame 62, or a first car
 const KNOWN: [KnownKey, string][] = [...CAR_KEYS.map(k => [k, CARS[k].short] as [KnownKey, string]), ["first", "First car"]];
@@ -31,6 +32,7 @@ export default function Component48Preferences() {
           </div>
           <Switch on={first} />
         </button>
+        <ManuSection />
         <Section t="Car you know"><Wrap>{KNOWN.map(([k, s]) => <LangChip key={k} label={s} w={111} on={car === k} onClick={() => setKnown(k)} />)}</Wrap></Section>
         <Section t="Look"><Wrap>{["None", "Cap", "Beanie", "Headphones", "Bow", "Antenna"].map(l => <LangChip key={l} label={l} w={111} on={look === l} onClick={() => setLook(l)} />)}</Wrap></Section>
         <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full" data-name="Note">

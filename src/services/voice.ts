@@ -1,5 +1,6 @@
 // Manu's voice. One call, three outputs, first that works:
-//   1. ESP32 connected       -> the clip plays on Manu's speaker (bridge "play <id>", clips on its SD card)
+//   1. Manu's page runs on the Mac (status.page) -> Manu speaks its own lines from its speaker; this app stays quiet
+//      and its orb follows Manu ("playing" / "done" from the bridge)
 //   2. voice/<id>.mp3 exists -> the clip plays in the browser (pre-recorded with ElevenLabs, listed in voice/index.json)
 //   3. Mac server has TTS on -> /api/tts makes the clip once (key stays on the Mac), then it is cached
 //   otherwise Manu "speaks" silently: the orb animates for the length of the line.
@@ -16,7 +17,7 @@ let speaking = false; const subs = new Set<() => void>();
 const set = (v: boolean) => { if (speaking !== v) { speaking = v; subs.forEach(f => f()); document.documentElement.classList.toggle("manu-speaking", v); } };
 export const useSpeaking = () => useSyncExternalStore(cb => { subs.add(cb); return () => subs.delete(cb); }, () => speaking);
 export const isQuiet = () => quiet;
-export function setQuiet(v: boolean) { quiet = v; if (v) stop(); subs.forEach(f => f()); }
+export function setQuiet(v: boolean) { quiet = v; if (v) { stop(); if (getStatus().page) send({ type: "stop" }); } subs.forEach(f => f()); }
 export const useQuiet = () => useSyncExternalStore(cb => { subs.add(cb); return () => subs.delete(cb); }, () => quiet);
 
 /** What the Mac server offers (GET /api/health). Called once at start; silent when there is no server. */
@@ -40,7 +41,7 @@ function playUrl(url: string, text: string) {
 export async function say(what: string | Line) {
   const line = typeof what === "string" ? lineOf(what) : what; if (!line) return;
   last = line; if (quiet) return; stop(false);
-  if (getStatus().esp) { send({ type: "play", id: line.id }); silent(line.text); return; }
+  if (getStatus().page) return;                     // Manu speaks (its page on the Mac decides the words)
   if (clips.has(line.id)) { playUrl(`${CONFIG.voiceDir}${line.id}.mp3`, line.text); return; }
   if (server.tts) {
     try { const r = await fetch(CONFIG.apiBase + "/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(line) });
@@ -50,5 +51,9 @@ export async function say(what: string | Line) {
 }
 /** "Repeat": the last line again (or this screen's line if Manu has not spoken yet). */
 export const repeat = (fallback?: string) => { const l = last || (fallback ? lineOf(fallback) : null); if (l) { const q = quiet; quiet = false; say(l); quiet = q; } };
-export function stop(tell = true) { clearTimeout(timer); if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; } if (tell && getStatus().esp) send({ type: "stop" }); set(false); }
-on("done", () => set(false)); // the ESP finished the clip
+/** Stop this app's own voice. Manu itself is stopped only by "Quiet" or Stop (setQuiet / stopManu), never by moving on. */
+export function stop(_tell = true) { clearTimeout(timer); if (audio) { audio.onended = audio.onerror = null; audio.pause(); audio = null; } if (!getStatus().page) set(false); }
+/** ■ Stop: Manu stops talking at once (and any tour on Manu's page). */
+export function stopManu() { stop(); send({ type: "stop" }); set(false); }
+on("playing", ({ id }) => { if (getStatus().page && !id.startsWith("T_")) set(true); }); // Manu started a line
+on("done", () => set(false)); // Manu finished the line

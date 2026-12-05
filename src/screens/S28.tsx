@@ -3,7 +3,7 @@ import { A } from "../runtime/assets";
 import { BG, StatusBar, HomeIndicator, Glow, Btn1, Btn2, Eyebrow, FloatOrb, Notice, NavBack, own } from "./_chrome";
 import { go } from "../runtime/proto";
 import { useToday, carImg } from "../data/cars";
-import { emit } from "../services/bridge";
+import { phoneAction } from "../services/bridge";
 import { repeat, setQuiet, useQuiet } from "../services/voice";
 import { useEffect, useState } from "react";
 import { startDrive } from "../runtime/drive";
@@ -38,7 +38,7 @@ export default function Component28Driving() {
         </div>
         <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-node-id="520:4200" data-name="You can say">
           <Eyebrow node="520:4201">You can say</Eyebrow>
-          <div className="content-stretch flex gap-[8px] items-start relative shrink-0" data-name="Phrases"><Phrase t="“Hey Manu…”" on={flash === "hey"} onTap={() => { blink("hey"); emit({ type: "wake" }); }} /><Phrase t="“Repeat”" on={flash === "rep"} onTap={() => { blink("rep"); repeat("28"); }} /><Phrase t="“Quiet”" on={quiet} onTap={() => setQuiet(!quiet)} /></div>
+          <div className="content-stretch flex gap-[8px] items-start relative shrink-0" data-name="Phrases"><Phrase t="“Hey Manu…”" on={flash === "hey"} onTap={() => { blink("hey"); phoneAction({ type: "wake" }); }} /><Phrase t="“Repeat”" on={flash === "rep"} onTap={() => { blink("rep"); repeat("28"); }} /><Phrase t="“Quiet”" on={quiet} onTap={() => setQuiet(!quiet)} /></div>
         </div>
       </div>
       <StatusBar node="520:4209" />
