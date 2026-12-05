@@ -11,8 +11,8 @@ the images are exact 3× renders of the Figma layers, and the prototype (taps, o
   (iPhone: Share → Add to Home Screen; Android: ⋮ → Add to Home screen). It then opens full screen like an app and fills the screen at
   its real proportions. The public copy has no AI server, no live voice and no ESP32: the app's own matcher answers.
 - **On the Mac that runs Manu:** the published app → Preferences → Manu → *Link to Manu on this Mac* (Chrome asks once: Allow).
-- **Phone with the Mac (AI, voice, ESP32):** double-click `Manu sul telefono.command`, then open on the phone the address it prints
-  (same Wi-Fi). The address contains a secret that changes each time: only devices that opened it can use the AI and the voice.
+- **Phone with the Mac (AI, voice, ESP32):** start Manu on the Mac (manu-demo `start_manu.command`), double-click `Manu sul telefono.command`, then open on the phone the address it prints
+  (same Wi-Fi). The phone links to Manu by itself: Preferences → Manu, the conversation and the caption all work, and Manu speaks from its own speaker. The address contains a secret that changes each time: only devices that opened it can use the AI and the voice.
 
 ## Run it
 - **Mac, no install:** double-click `start.command`. It starts `server/manu_server.py` (Python 3, nothing to install), which serves the prebuilt `dist/` and opens `http://localhost:5173`.
