@@ -31,6 +31,7 @@ async def main():
                 if r[0][2] == 390 and r[0][3] >= 844: continue
                 exp = expect(code, r[2])
                 if exp is None: continue
+                exp = {"11t": "11c"}.get(exp, exp)   # 11t (type your question) opens the conversation 11c (src/services/index.ts)
                 await pg.goto("about:blank"); await pg.goto(f"http://127.0.0.1:{PORT}/index.html#{code}")
                 await pg.evaluate("sessionStorage.clear()"); await pg.goto("about:blank"); await pg.goto(f"http://127.0.0.1:{PORT}/index.html#{code}"); await pg.wait_for_timeout(500)
                 loc = pg.locator(f".screen-layer[aria-hidden='false'] [data-r='{i}']")

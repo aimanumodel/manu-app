@@ -6,6 +6,7 @@ import { getVars, setVar, subscribeVars } from "../runtime/store";
 import { connect, on, send, emit, getStatus } from "./bridge";
 import { say, stop, probe, isQuiet, lineOf } from "./voice";
 import { ask } from "./ai";
+import { chatAsk, clearChat } from "./chat";
 import { CONFIG } from "./config";
 
 const DRIVE = new Set(["28", "29", "30", "31", "31n", "32"]);
@@ -46,6 +47,7 @@ function startAsk(text: string) {
   });
 }
 setRedirect((from, to) => {
+  if (to === "11t") return "11c"; // "Type instead": the conversation with Manu (11c), with its own field and suggestions
   if (from === "13" && to === "14" && pending) { if (pending.target) { const t = forCar(pending.target); pending = null; return t; } pending.waiting = true; return null; } // a typed or spoken question
   if (!isTesla()) {
     const car = CARS[getVars()["today/key"] as CarKey];
@@ -58,7 +60,7 @@ setRedirect((from, to) => {
   if (to === "16" && !TESLA_ONLY.has(to)) { /* keep */ }
   if (from === "11t" && to === "13") {
     const inp = Array.from(document.querySelectorAll<HTMLInputElement>(".screen-layer input")).pop(); const v = inp?.value.trim();
-    if (v) { startAsk(v); if (getStatus().page) send({ type: "ask", text: v }); } // Manu answers it out loud too
+    if (v) { chatAsk(v); if (getStatus().page) send({ type: "ask", text: v }); return "11c"; } // the conversation; Manu says it out loud too
   }
   // "Save this page to my keychain" (33) without a paired keychain goes to pairing (08); once paired, finish the save (34)
   if (from === "33" && to === "08") saveAfterPair = true;
@@ -79,6 +81,7 @@ function personaTap(id: string) {
   const p = PERSONAS[id];
   if (!p) { if (top === "02r") tapLabel("demo: keychain not recogni"); return; }
   if (p.staff) { runActs([["NA", "04r", 350]]); return; } // staff keychain: set today's demo car (one-tap setup), then back
+  clearChat(); // a new driver: an empty conversation
   setVar("driver/name", p.name); setVar("pref/lang", "English"); setVar("pref/first", true); setVar("pref/look", "None"); // a new driver: nothing from the last one
   if (p.known) setKnown(p.known);
   if (p.today) setToday(p.today);
@@ -108,7 +111,7 @@ on("heard", ({ text, from }) => {
   if (from === "phone") return;
   document.documentElement.classList.remove("manu-listening");
   if (DRIVE.has(currentTop())) { ask(text).then(r => say(r.screen)); return; } // eyes on the road: the answer is spoken, not shown
-  startAsk(text); runActs([["NA", "13", 350]]);
+  chatAsk(text); if (currentTop() !== "11c") runActs([["NA", "11c", 350]]); // the conversation with Manu (11c)
 });
 // "How Manu explains" (48 · Preferences, or a keychain) is also how Manu's page explains: beginner / some / expert
 const LEVEL: Record<string, "beginner" | "some" | "expert"> = { "Everything, slowly": "beginner", "Step by step": "some", "Only what is different": "expert" };

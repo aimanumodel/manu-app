@@ -236,3 +236,8 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
 .manu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
 .manu-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 12px; background: #fff; }
 @media (prefers-reduced-motion: reduce) { .manu-caption { transition: none; } }
+/* 11c · conversation with Manu */
+.chat-scroll { scrollbar-width: none; } .chat-scroll::-webkit-scrollbar { display: none; }
+.chat-dot { display: block; width: 7px; height: 7px; border-radius: 4px; background: #c8d3dc; animation: chat-dot 1s ease-in-out infinite; }
+@keyframes chat-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .chat-dot { animation: none; opacity: .7; } }

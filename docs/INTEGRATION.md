@@ -25,7 +25,7 @@ Without Manu's page the app speaks for itself (voice clips in the browser), as b
 | `tag manu:c:<car>` | Sets today's demo car and opens 05 (Today's car). `<car>` = `tesla`, `volvo`, `kia`, `byd`. |
 | `tag uid:…` (unknown) | On 02r: "Keychain not recognised" (02n). |
 | `wake` ("Hey Manu") | Listening screen (12). While driving (28–32) only Manu's ring reacts: nothing to read. |
-| `heard {text}` | Thinking (13), then the answer screen. While driving the answer is spoken, not shown. |
+| `heard {text}` | The conversation (11c) with Manu's answer. While driving the answer is spoken, not shown. |
 | `status {esp, voice, llm, page}` | 48 · Manu: connected or not; whether Manu's page speaks for Manu. |
 | `device {fw, sd, clips, nfc, mic, voice, vol, voices}` | 48 · Manu: firmware, lines on the SD card, NFC reader, microphone, voice and volume. |
 | `manu {persona, demo, level, line}` | 48 · Manu · Now, and the caption of what Manu says. |
@@ -37,7 +37,7 @@ Without Manu's page the app speaks for itself (voice clips in the browser), as b
 | `vol {level}` | 48 · Manu · Volume (0–21). |
 | `voice {name}` | 48 · Manu · Voice (River, Brian). For this visit only, never stored. |
 | `tag {payload}` | Today's car chosen on 05; the simulator's keychains and car cards. |
-| `ask {text}` | A typed question (11t), the simulator's question: Manu answers out loud. |
+| `ask {text}` | A question in the conversation (11c), the simulator's question: Manu says the same answer out loud. |
 | `listen` | The mic button (12), "Hey Manu" on 28, a touch on Manu's orb, 48 · Listen now. |
 | `stop` | 48 · Stop Manu, "Quiet" (28). |
 | `level {beginner\|some\|expert}` | 48 · Explanations: Everything, slowly / Step by step / Only what is different. |
@@ -58,6 +58,8 @@ with Manu's page running they reach the real Manu too. On the real Manu: manu-de
 The old tags (`manu:p:joost`, `fatima`, `daan`, `staff`, `manu:c:vw`, `manu:c:bmw`) are no longer used: rewrite them. Personas and cars live in `src/services/index.ts` (PERSONAS) and `src/data/cars.ts`.
 
 ## 2. AI (on the Mac)
+The conversation (11c) does not need it: it answers with Manu's own brain in the browser (`src/services/brain.ts`, `src/data/manu-brain.json` from `tools/sync_manu_brain.mjs`). The rest of this section is about the older Figma answer screens.
+
 `server/manu_server.py` (started by start.command). With `ANTHROPIC_API_KEY` in `.env`, `/api/ask` lets the AI **choose** which scripted answer fits a question. It never writes the answer: every word stays in `script.ts` / the screens (owner's manual only). Without a key the app's own matcher (`src/services/ai.ts`) does the same. Not covered: screen 16, "This information is not included in the manual. Please ask staff." Off topic: screen 53.
 To use another model, change `choose_answer()` in `server/manu_server.py`.
 
