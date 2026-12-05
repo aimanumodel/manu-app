@@ -221,3 +221,18 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
 .install-arrow { animation: install-bob 1.4s ease-in-out infinite; opacity: .9; }
 @keyframes install-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .install-arrow { animation: none; } }
+
+/* Manu's body linked (src/screens/_manu.tsx): the line Manu is saying, over any screen; the volume slider of 48 */
+.manu-caption { position: absolute; left: 16px; right: 16px; top: 58px; z-index: 40; display: flex; gap: 10px; align-items: flex-start;
+  padding: 12px 16px; border-radius: 20px; background: rgba(16, 22, 32, .78); border: 1px solid rgba(255, 255, 255, .14);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #f4f6f8; font: 14px/20px "Geist", "Inter", system-ui, sans-serif;
+  opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity .25s ease, translate .25s ease; }
+.manu-caption.on { opacity: 1; translate: 0 0; }
+.manu-caption > span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.manu-caption-k { flex: none; font-size: 11px; line-height: 20px; letter-spacing: .88px; text-transform: uppercase; color: #7fb6ff; }
+.manu-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; min-width: 0; }
+.manu-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
+.manu-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
+.manu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
+.manu-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 12px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .manu-caption { transition: none; } }

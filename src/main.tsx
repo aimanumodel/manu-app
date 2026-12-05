@@ -5,6 +5,7 @@ import { useNavigator, FrameView, PROTO, TAPPABLE, closeTop, goBack, pressLevel,
 import { startServices, manuPoked } from "./services";
 import { startDiag } from "./runtime/diag";
 import { startInstall, InstallLayer } from "./runtime/install";
+import { ManuCaption } from "./screens/_manu";
 
 // Gestures: drag a sheet down to close it; swipe from the left edge to go back; Esc = back.
 let drag: { el: HTMLElement; y0: number; x0: number; kind: "sheet" | "edge"; moved: boolean } | null = null;
@@ -76,7 +77,7 @@ function App() {
     const C = SCREENS[l.id];
     return <FrameView key={l.key} layer={l} active={!leaving && l.key === top.key} run={run}>{C ? <C /> : null}</FrameView>;
   };
-  return <>{leavingUnder.map(l => render(l, true))}{layers.map(l => render(l))}{leavingOver.map(l => render(l, true))}<InstallLayer /></>;
+  return <>{leavingUnder.map(l => render(l, true))}{layers.map(l => render(l))}{leavingOver.map(l => render(l, true))}<ManuCaption /><InstallLayer /></>;
 }
 void PROTO;
 // Fit the 390 x 844 phone into any window (desktop frame, or full screen on a phone)

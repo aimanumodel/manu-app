@@ -3,6 +3,7 @@ import { A } from "../runtime/assets";
 import { haptic } from "../runtime/proto";
 import { Car360Loop } from "./_chrome";
 import { CARS, CAR_KEYS, setToday, useKnown, useToday, type CarKey } from "../data/cars";
+import { carChosen } from "../services";
 const imgRender1 = A("05/imgRender1", "607:66");
 const imgCube = A("05/imgCube", "599:4107");
 const imgManuSpeaking = A("05/imgManuSpeaking", "520:3415");
@@ -40,7 +41,7 @@ export default function Component05TodaysCar() { return <TodaysCar id="520:3392"
 export function TodaysCar({ id, name, progress }: { id: string; name: string; progress?: boolean }) {
   // Today's car: any of the four demo cars (frame 62). Staff or a persona keychain can set it too.
   const car = useToday(), known = useKnown();
-  const pick = (k: CarKey) => { haptic(); setToday(k); };
+  const pick = (k: CarKey) => { haptic(); setToday(k); carChosen(k); };
   const note = known && known.key === car.key ? `You already know the ${car.short}. Manu only reminds you of the limits.`
     : known ? `You know the ${known.full}. Manu explains what is different in the ${car.short}.` : `Your first car with ${car.system}. Manu starts from the beginning.`;
   return (

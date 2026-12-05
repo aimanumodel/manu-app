@@ -2,7 +2,7 @@
 // It sends the same messages manu_bridge.py sends, so whatever works here works with the real Manu.
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
-import { emit, useLink } from "./bridge";
+import { phoneAction, useLink } from "./bridge";
 import { PERSONAS } from "./index";
 import { CARS, CAR_KEYS } from "../data/cars";
 import { useQuiet, setQuiet, useSpeaking, serverInfo } from "./voice";
@@ -10,7 +10,7 @@ import { useQuiet, setQuiet, useSpeaking, serverInfo } from "./voice";
 function Sim() {
   const link = useLink(), quiet = useQuiet(), speaking = useSpeaking(); const [q, setQ] = useState("");
   const B = ({ t, f, on }: { t: string; f: () => void; on?: boolean }) => <button className={`sim-b${on ? " on" : ""}`} onClick={f}>{t}</button>;
-  const tag = (payload: string) => emit({ type: "tag", payload });
+  const tag = (payload: string) => phoneAction({ type: "tag", payload });
   const srv = serverInfo();
   return (
     <div className="sim">
@@ -22,8 +22,8 @@ function Sim() {
       <p className="sim-l">Car card (today’s demo car)</p>
       <div className="sim-row">{CAR_KEYS.map(k => <B key={k} t={CARS[k].short} f={() => tag("manu:c:" + k)} />)}</div>
       <p className="sim-l">Voice</p>
-      <div className="sim-row"><B t="Hey Manu" f={() => emit({ type: "wake" })} /><B t={quiet ? "Quiet on" : "Quiet off"} on={quiet} f={() => setQuiet(!quiet)} /></div>
-      <form className="sim-ask" onSubmit={e => { e.preventDefault(); if (q.trim()) { emit({ type: "heard", text: q.trim() }); setQ(""); } }}>
+      <div className="sim-row"><B t="Hey Manu" f={() => phoneAction({ type: "wake" })} /><B t={quiet ? "Quiet on" : "Quiet off"} on={quiet} f={() => setQuiet(!quiet)} /></div>
+      <form className="sim-ask" onSubmit={e => { e.preventDefault(); if (q.trim()) { phoneAction({ type: "heard", text: q.trim() }); setQ(""); } }}>
         <input value={q} onChange={e => setQ(e.target.value)} placeholder="Say to Manu, e.g. can I take my hands off?" /><button>Say</button>
       </form>
     </div>

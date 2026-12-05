@@ -10,6 +10,7 @@ the images are exact 3× renders of the Figma layers, and the prototype (taps, o
 - **On any phone, tablet or computer:** open the published app (GitHub Pages, https) and add it to the Home Screen
   (iPhone: Share → Add to Home Screen; Android: ⋮ → Add to Home screen). It then opens full screen like an app and fills the screen at
   its real proportions. The public copy has no AI server, no live voice and no ESP32: the app's own matcher answers.
+- **On the Mac that runs Manu:** the published app → Preferences → Manu → *Link to Manu on this Mac* (Chrome asks once: Allow).
 - **Phone with the Mac (AI, voice, ESP32):** double-click `Manu sul telefono.command`, then open on the phone the address it prints
   (same Wi-Fi). The address contains a secret that changes each time: only devices that opened it can use the AI and the voice.
 
@@ -21,6 +22,7 @@ the images are exact 3× renders of the Figma layers, and the prototype (taps, o
 - Open one screen directly with its Figma number, e.g. `http://localhost:5173/index.html#10` (Home) or `#19v` (3D view).
 
 ## ESP32, AI and voice
+**Linked to Manu (5 Dec 2026):** with Manu running on the Mac (manu-demo `start_manu.command`), **48 · Preferences → Manu** shows Manu's firmware, SD card, NFC reader and microphone, and sets Manu's **voice** and **volume**, **Stop** and **Listen now**; keychains, car cards and questions go both ways, and a caption shows what Manu says. The public app links on request ("Link to Manu on this Mac").
 Ready for Manu's body (ESP32 over USB through `manu_bridge.py`), the AI on the Mac and the ElevenLabs voice: see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 `src/services/` holds the bridge client, the question matcher, the voice and the script of every line Manu says.
 
