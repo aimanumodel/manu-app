@@ -215,9 +215,9 @@ def main():
     srv = Server(("127.0.0.1" if "--lan" not in sys.argv else "0.0.0.0", PORT), Handler)
     url = f"http://localhost:{PORT}/index.html"
     if "--lan" in sys.argv:  # phone on the same Wi-Fi: show the Mac's address and open it, so Chrome can make a QR code
-        url = f"http://{lan_ip()}:{PORT}/index.html?bridge=off&k={TOKEN}"
+        url = f"http://{lan_ip()}:{PORT}/index.html?k={TOKEN}"   # the app links to Manu's bridge on this Mac (ws://<this Mac>:8765) by itself
         print("\n  On your phone (same Wi-Fi as this Mac), open:\n\n      " + url + "\n")
-        print("  If something looks wrong on the phone, open this one instead: it shows a self-check on screen and here:\n\n      " + url.replace("?bridge=off", "?bridge=off&debug=1") + "#03\n")
+        print("  If something looks wrong on the phone, open this one instead: it shows a self-check on screen and here:\n\n      " + url.replace("?k=", "?debug=1&k=") + "#03\n")
         print("  Tip: in Chrome on the Mac, click the share icon in the address bar and choose 'Create QR code'.")
         print("  The code after k= is a new secret every time: only devices that opened this address can use the AI and the voice.")
     print(f"Manu (build 2 Dec 19:40) is running at {url}")

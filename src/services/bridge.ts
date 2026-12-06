@@ -37,6 +37,7 @@ const changed = () => statusSubs.forEach(f => f());
 const setStatus = (p: Partial<LinkStatus>) => { status = { ...status, ...p }; changed(); };
 export const getStatus = () => status;
 export const getDevice = () => device;
+export const getManu = () => manu;
 const sub = (cb: () => void) => { statusSubs.add(cb); return () => { statusSubs.delete(cb); }; };
 export const useLink = () => useSyncExternalStore(sub, () => status);
 export const useDevice = () => useSyncExternalStore(sub, () => device);
