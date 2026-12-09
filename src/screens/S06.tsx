@@ -8,6 +8,7 @@ import { useToday } from "../data/cars";
 const imgSwitch = A("06/imgSwitch", "520:5680");
 const imgRadio = A("06/imgRadio", "I520:3439;520:5595");
 
+export const VOICES = ["River", "Brian"]; // Manu's demo-day voices
 export function LangChip({ label, on, onClick, w = 171 }: { label: string; on: boolean; onClick: () => void; w?: number }) {
   return (
     <button onClick={onClick} style={w ? { width: w } : undefined} className={`${on ? "bg-white" : "bg-[rgba(255,255,255,0.12)] border border-[rgba(255,255,255,0.2)] border-solid"} content-stretch cursor-pointer flex h-[40px] items-center justify-center px-[16px] relative rounded-[20px] shrink-0`} data-name={`Option · ${label}`}>
@@ -48,6 +49,7 @@ export default function Component06HowManuTalks() {
   const [lang, setLang] = usePref<string>("pref/lang");
   const [exp, setExp] = usePref<string>("pref/exp");
   const [first, setFirst] = usePref<boolean>("pref/first");
+  const [voice, setVoice] = usePref<string>("pref/voice");
   return (
     <div className="relative size-full" data-node-id="520:3431" style={BG} data-name="06 · How Manu talks">
       <div className="absolute content-stretch flex flex-col gap-[24px] items-start left-[20px] pb-[162px] top-[148px] w-[350px]" data-node-id="520:3432" data-name="Content">
@@ -67,6 +69,14 @@ export default function Component06HowManuTalks() {
               <div key={l} className="contents">{i > 0 && <RowDivider />}<RadioRow label={l} on={exp === l} onClick={() => setExp(l)} /></div>
             ))}
           </div>
+        </div>
+        {/* Manu's voice (the demo-day voices River and Brian, app/manu-voices.json in manu-demo): chosen per visit, never saved */}
+        <div className="content-stretch flex flex-col gap-[10px] items-start relative shrink-0 w-full" data-name="Voice">
+          <Eyebrow node="">Voice</Eyebrow>
+          <div className="content-start flex flex-wrap gap-[8px] items-start relative shrink-0 w-full" data-name="Choice · Voice">
+            {VOICES.map(v => <LangChip key={v} label={v} on={voice === v} onClick={() => setVoice(v)} />)}
+          </div>
+          <p className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[18px] relative shrink-0 text-[#b9cad2] text-[13px] w-full">River is calm and warm, Brian is deep and calm. For this visit only, never saved.</p>
         </div>
         <button onClick={() => setFirst(!first)} className={`${Glass} content-stretch cursor-pointer flex gap-[14px] items-center px-[18px] py-[16px] relative rounded-[24px] shrink-0 w-full`} data-node-id="520:3440" data-name="Toggle · May speak first">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start leading-[normal] min-w-px relative text-left" data-name="Text">

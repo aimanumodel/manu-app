@@ -3,7 +3,7 @@ import type React from "react";
 import { useState } from "react";
 import { useVar, setVar, usePref } from "../runtime/store";
 import { BG, StatusBar, HomeIndicator, TopBack, TabBar, Eyebrow, Glass } from "./_chrome";
-import { LangChip, RadioRow, RowDivider, Switch } from "./S06";
+import { LangChip, RadioRow, RowDivider, Switch, VOICES } from "./S06";
 import { imgNfc18 } from "./S33";
 import { CARS, CAR_KEYS, setKnown, type KnownKey } from "../data/cars";
 // Car you know: the four demo cars of frame 62, or a first car
@@ -13,7 +13,7 @@ const Section = ({ t, children }: { t: string; children: React.ReactNode }) => (
 );
 const Wrap = ({ children }: { children: React.ReactNode }) => <div className="content-start flex flex-wrap gap-[8px] items-start relative shrink-0 w-full" data-name="Options">{children}</div>;
 export default function Component48Preferences() {
-  const [lang, setLang] = usePref<string>("pref/lang"), [exp, setExp] = usePref<string>("pref/exp"), [first, setFirst] = usePref<boolean>("pref/first"), [look, setLook] = usePref<string>("pref/look");
+  const [lang, setLang] = usePref<string>("pref/lang"), [exp, setExp] = usePref<string>("pref/exp"), [first, setFirst] = usePref<boolean>("pref/first"), [look, setLook] = usePref<string>("pref/look"), [voice, setVoice] = usePref<string>("pref/voice");
   const car = String(useVar("car/key"));
   return (
     <div className="relative size-full" data-node-id="520:4722" style={BG} data-name="48 · Preferences">
@@ -23,6 +23,10 @@ export default function Component48Preferences() {
           <div className={`${Glass} content-stretch flex flex-col items-start overflow-clip px-[18px] py-[4px] relative rounded-[24px] shrink-0 w-full`} data-name="Choice · Explanations">
             {["Short", "Only what is different", "Step by step", "Everything, slowly"].map((l, i) => <div key={l} className="contents">{i > 0 && <RowDivider />}<RadioRow label={l} on={exp === l} onClick={() => setExp(l)} /></div>)}
           </div>
+        </Section>
+        <Section t="Voice">
+          <Wrap>{VOICES.map(v => <LangChip key={v} label={v} on={voice === v} onClick={() => setVoice(v)} />)}</Wrap>
+          <p className="[word-break:break-word] font-['Geist:Regular'] font-normal leading-[18px] relative shrink-0 text-[#b9cad2] text-[13px] w-full">River is calm and warm, Brian is deep and calm. For this visit only, never saved.</p>
         </Section>
         <button onClick={() => setFirst(!first)} className={`${Glass} content-stretch cursor-pointer flex gap-[14px] items-center px-[18px] py-[16px] relative rounded-[24px] shrink-0 w-full`} data-name="Toggle · May speak first">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[2px] items-start leading-[normal] min-w-px relative text-left">

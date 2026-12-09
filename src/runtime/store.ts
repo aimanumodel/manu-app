@@ -9,7 +9,7 @@ const DEFAULTS: Vars = {
   "keychain/pages": 0, "keychain/pagesLabel": "0 pages", "keychain/pagesTitle": "No pages yet",
   "keychain/bytesLabel": "0 / 144 bytes", "keychain/pairedLabel": "Not paired", "keychain/paired": false,
   // preferences chosen in onboarding (06, 07) and edited in 48 · Preferences
-  "pref/lang": "English", "pref/exp": "Short", "pref/first": true, "pref/look": "Headphones",
+  "pref/lang": "English", "pref/exp": "Short", "pref/first": true, "pref/look": "Headphones", "pref/voice": "River",
   // the driver the keychain belongs to (returning flow 01r, 03r); set by a persona keychain tap (manu:p:<id>)
   "driver/name": "Mark",
   // the question the driver typed or said (shown in the question bubbles of 12 to 16, 52, 53); empty = the Figma example

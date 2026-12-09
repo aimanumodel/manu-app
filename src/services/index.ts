@@ -80,7 +80,7 @@ function personaTap(id: string) {
   const p = PERSONAS[id];
   if (!p) { if (top === "02r") tapLabel("demo: keychain not recogni"); return; }
   if (p.staff) { runActs([["NA", "04r", 350]]); return; } // staff keychain: set today's demo car (one-tap setup), then back
-  setVar("driver/name", p.name); setVar("pref/lang", "English"); setVar("pref/first", true); setVar("pref/look", "None"); // a new driver: nothing from the last one
+  setVar("driver/name", p.name); setVar("pref/lang", "English"); setVar("pref/first", true); setVar("pref/look", "None"); setVar("pref/voice", "River"); // a new driver: nothing from the last one
   if (p.known) setKnown(p.known);
   if (p.today) setToday(p.today);
   if (p.exp) setVar("pref/exp", p.exp);
