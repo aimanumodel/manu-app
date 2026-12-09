@@ -10,9 +10,8 @@ the images are exact 3× renders of the Figma layers, and the prototype (taps, o
 - **On any phone, tablet or computer:** open the published app (GitHub Pages, https) and add it to the Home Screen
   (iPhone: Share → Add to Home Screen; Android: ⋮ → Add to Home screen). It then opens full screen like an app and fills the screen at
   its real proportions. The public copy has no AI server, no live voice and no ESP32: the app's own matcher answers.
-- **On the Mac that runs Manu:** the published app → Preferences → Manu → *Link to Manu on this Mac* (Chrome asks once: Allow).
-- **Phone with the Mac (AI, voice, ESP32):** start Manu on the Mac (manu-demo `start_manu.command`), double-click `Manu sul telefono.command`, then open on the phone the address it prints
-  (same Wi-Fi). The phone links to Manu by itself: Preferences → Manu, the conversation and the caption all work, and Manu speaks from its own speaker. The address contains a secret that changes each time: only devices that opened it can use the AI and the voice.
+- **Phone with the Mac (AI, voice, ESP32):** double-click `Manu sul telefono.command`, then open on the phone the address it prints
+  (same Wi-Fi). The address contains a secret that changes each time: only devices that opened it can use the AI and the voice.
 
 ## Run it
 - **Mac, no install:** double-click `start.command`. It starts `server/manu_server.py` (Python 3, nothing to install), which serves the prebuilt `dist/` and opens `http://localhost:5173`.
@@ -21,18 +20,7 @@ the images are exact 3× renders of the Figma layers, and the prototype (taps, o
 - **From source:** `npm install` then `npm run start` (builds into `dist/` and serves it).
 - Open one screen directly with its Figma number, e.g. `http://localhost:5173/index.html#10` (Home) or `#19v` (3D view).
 
-## Ask Manu: a conversation with Manu's own brain
-**11c · Ask Manu** ("Type instead" on Ask, or a question said to Manu) is a chat with the same brain as the robot:
-- the same 33 questions, keywords and trained intent model;
-- the same answers for each of the four cars and each level (from zero / some experience / expert, set by Explanations or a keychain);
-- the comparison with the car the driver knows;
-- "Tell me more", and the official sources under every answer.
-
-Icon questions (Model Y) still open the app's picture pages ("Show the icon"). It works on the public site without the Mac. When linked to Manu, Manu says the same answer out loud. Questions stay on the phone for the visit only.
-The brain is copied from the manu-demo repo, so there is one source of truth: `node tools/sync_manu_brain.mjs ../manu-demo` writes `src/data/manu-brain.json`, then `npm run build`.
-
 ## ESP32, AI and voice
-**Linked to Manu (5 Dec 2026):** with Manu running on the Mac (manu-demo `start_manu.command`), **48 · Preferences → Manu** shows Manu's firmware, SD card, NFC reader and microphone, and sets Manu's **voice** and **volume**, **Stop** and **Listen now**; keychains, car cards and questions go both ways, and a caption shows what Manu says. The public app links on request ("Link to Manu on this Mac").
 Ready for Manu's body (ESP32 over USB through `manu_bridge.py`), the AI on the Mac and the ElevenLabs voice: see [docs/INTEGRATION.md](docs/INTEGRATION.md).
 `src/services/` holds the bridge client, the question matcher, the voice and the script of every line Manu says.
 

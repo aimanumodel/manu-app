@@ -222,26 +222,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
 @keyframes install-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .install-arrow { animation: none; } }
 
-/* Manu's body linked (src/screens/_manu.tsx): the line Manu is saying, over any screen; the volume slider of 48 */
-.manu-caption { position: absolute; left: 16px; right: 16px; top: 58px; z-index: 40; display: flex; gap: 10px; align-items: flex-start;
-  padding: 12px 16px; border-radius: 20px; background: rgba(16, 22, 32, .78); border: 1px solid rgba(255, 255, 255, .14);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #f4f6f8; font: 14px/20px "Geist", "Inter", system-ui, sans-serif;
-  opacity: 0; translate: 0 -8px; pointer-events: none; transition: opacity .25s ease, translate .25s ease; }
-.manu-caption.on { opacity: 1; translate: 0 0; }
-.manu-caption > span:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.manu-caption-k { flex: none; font-size: 11px; line-height: 20px; letter-spacing: .88px; text-transform: uppercase; color: #7fb6ff; }
-.manu-range { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; cursor: pointer; min-width: 0; }
-.manu-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
-.manu-range::-moz-range-track { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .22); }
-.manu-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -10px; border-radius: 12px; background: #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, .3); }
-.manu-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 12px; background: #fff; }
-@media (prefers-reduced-motion: reduce) { .manu-caption { transition: none; } }
-/* 11c · conversation with Manu */
-.chat-scroll { scrollbar-width: none; } .chat-scroll::-webkit-scrollbar { display: none; }
-.chat-dot { display: block; width: 7px; height: 7px; border-radius: 4px; background: #c8d3dc; animation: chat-dot 1s ease-in-out infinite; }
-@keyframes chat-dot { 0%, 100% { opacity: .3; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { .chat-dot { animation: none; opacity: .7; } }
-
 /*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -554,9 +534,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .top-\[98px\] {
     top: 98px;
   }
-  .top-\[112px\] {
-    top: 112px;
-  }
   .top-\[113px\] {
     top: 113px;
   }
@@ -712,9 +689,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .top-\[calc\(50\%\+15\.79px\)\] {
     top: calc(50% + 15.79px);
-  }
-  .right-0 {
-    right: 0px;
   }
   .right-\[4px\] {
     right: 4px;
@@ -887,17 +861,8 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .mx-\[-12px\] {
     margin-inline: -12px;
   }
-  .mt-\[1px\] {
-    margin-top: 1px;
-  }
-  .mt-\[4px\] {
-    margin-top: 4px;
-  }
   .mt-\[6px\] {
     margin-top: 6px;
-  }
-  .mt-\[12px\] {
-    margin-top: 12px;
   }
   .mb-0 {
     margin-bottom: 0px;
@@ -916,9 +881,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .hidden {
     display: none;
-  }
-  .inline-block {
-    display: inline-block;
   }
   .size-\[5px\] {
     width: 5px;
@@ -1072,14 +1034,8 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .h-\[5px\] {
     height: 5px;
   }
-  .h-\[6px\] {
-    height: 6px;
-  }
   .h-\[8px\] {
     height: 8px;
-  }
-  .h-\[12px\] {
-    height: 12px;
   }
   .h-\[14px\] {
     height: 14px;
@@ -1245,9 +1201,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .h-\[440px\] {
     height: 440px;
-  }
-  .h-\[548px\] {
-    height: 548px;
   }
   .h-\[623px\] {
     height: 623px;
@@ -1417,9 +1370,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .w-px {
     width: 1px;
   }
-  .max-w-\[300px\] {
-    max-width: 300px;
-  }
   .max-w-none {
     max-width: none;
   }
@@ -1440,9 +1390,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .shrink-0 {
     flex-shrink: 0;
-  }
-  .grow {
-    flex-grow: 1;
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);
@@ -1566,12 +1513,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .overflow-hidden {
     overflow: hidden;
   }
-  .overflow-y-auto {
-    overflow-y: auto;
-  }
-  .overscroll-contain {
-    overscroll-behavior: contain;
-  }
   .rounded-\[1\.5px\] {
     border-radius: 1.5px;
   }
@@ -1659,14 +1600,8 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .rounded-full {
     border-radius: calc(infinity * 1px);
   }
-  .rounded-tl-\[20px\] {
-    border-top-left-radius: 20px;
-  }
   .rounded-tl-\[var\(--radius-md\,20px\)\] {
     border-top-left-radius: var(--radius-md,20px);
-  }
-  .rounded-tr-\[20px\] {
-    border-top-right-radius: 20px;
   }
   .rounded-tr-\[var\(--radius-md\,20px\)\] {
     border-top-right-radius: var(--radius-md,20px);
@@ -1676,9 +1611,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .rounded-br-\[34px\] {
     border-bottom-right-radius: 34px;
-  }
-  .rounded-bl-\[20px\] {
-    border-bottom-left-radius: 20px;
   }
   .rounded-bl-\[34px\] {
     border-bottom-left-radius: 34px;
@@ -1738,9 +1670,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .border-\[rgba\(255\,255\,255\,0\.3\)\] {
     border-color: rgba(255,255,255,0.3);
   }
-  .border-\[rgba\(255\,255\,255\,0\.09\)\] {
-    border-color: rgba(255,255,255,0.09);
-  }
   .border-\[rgba\(255\,255\,255\,0\.12\)\] {
     border-color: rgba(255,255,255,0.12);
   }
@@ -1783,9 +1712,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .bg-\[\#4d7094\] {
     background-color: #4d7094;
   }
-  .bg-\[\#5fd39a\] {
-    background-color: #5fd39a;
-  }
   .bg-\[\#171a1f\] {
     background-color: #171a1f;
   }
@@ -1804,9 +1730,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .bg-\[\#eef0f2\] {
     background-color: #eef0f2;
   }
-  .bg-\[\#f0a35e\] {
-    background-color: #f0a35e;
-  }
   .bg-\[\#f0f2f5\] {
     background-color: #f0f2f5;
   }
@@ -1824,9 +1747,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .bg-\[rgba\(0\,0\,0\,0\.45\)\] {
     background-color: rgba(0,0,0,0.45);
-  }
-  .bg-\[rgba\(5\,6\,8\,0\.78\)\] {
-    background-color: rgba(5,6,8,0.78);
   }
   .bg-\[rgba\(13\,15\,20\,0\.55\)\] {
     background-color: rgba(13,15,20,0.55);
@@ -1858,9 +1778,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .bg-\[rgba\(255\,255\,255\,0\.1\)\] {
     background-color: rgba(255,255,255,0.1);
   }
-  .bg-\[rgba\(255\,255\,255\,0\.3\)\] {
-    background-color: rgba(255,255,255,0.3);
-  }
   .bg-\[rgba\(255\,255\,255\,0\.04\)\] {
     background-color: rgba(255,255,255,0.04);
   }
@@ -1869,9 +1786,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .bg-\[rgba\(255\,255\,255\,0\.08\)\] {
     background-color: rgba(255,255,255,0.08);
-  }
-  .bg-\[rgba\(255\,255\,255\,0\.09\)\] {
-    background-color: rgba(255,255,255,0.09);
   }
   .bg-\[rgba\(255\,255\,255\,0\.9\)\] {
     background-color: rgba(255,255,255,0.9);
@@ -2067,9 +1981,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .pb-\[14px\] {
     padding-bottom: 14px;
   }
-  .pb-\[24px\] {
-    padding-bottom: 24px;
-  }
   .pb-\[42px\] {
     padding-bottom: 42px;
   }
@@ -2145,9 +2056,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .text-\[17px\] {
     font-size: 17px;
   }
-  .text-\[18px\] {
-    font-size: 18px;
-  }
   .text-\[20px\] {
     font-size: 20px;
   }
@@ -2209,14 +2117,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .leading-\[1\.25\] {
     --tw-leading: 1.25;
     line-height: 1.25;
-  }
-  .leading-\[1\.35\] {
-    --tw-leading: 1.35;
-    line-height: 1.35;
-  }
-  .leading-\[1\.45\] {
-    --tw-leading: 1.45;
-    line-height: 1.45;
   }
   .leading-\[14px\] {
     --tw-leading: 14px;
@@ -2375,9 +2275,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .text-\[\#bac9d1\] {
     color: #bac9d1;
   }
-  .text-\[\#dce5ea\] {
-    color: #dce5ea;
-  }
   .text-\[\#edf2f5\] {
     color: #edf2f5;
   }
@@ -2461,9 +2358,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .decoration-from-font {
     text-decoration-thickness: from-font;
-  }
-  .underline-offset-2 {
-    text-underline-offset: 2px;
   }
   .opacity-0 {
     opacity: 0%;
@@ -2617,11 +2511,6 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .placeholder\:text-\[\#8a8f98\]::placeholder {
     color: #8a8f98;
-  }
-  @media (hover: hover) {
-    .hover\:underline:hover {
-      text-decoration-line: underline;
-    }
   }
   .active\:cursor-grabbing:active {
     cursor: grabbing;

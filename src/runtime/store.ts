@@ -25,8 +25,6 @@ export function setAllVars(v: Vars) { vars = { ...DEFAULTS, ...v }; subs.forEach
 export function resetVars() { vars = { ...DEFAULTS }; subs.forEach(f => f()); }
 export function useVars(): Vars { return useSyncExternalStore(cb => { subs.add(cb); return () => subs.delete(cb); }, () => vars); }
 export const useVar = (n: string) => useVars()[n];
-/** Call fn after every change of a variable (returns the unsubscribe). */
-export function subscribeVars(fn: () => void) { subs.add(fn); return () => { subs.delete(fn); }; }
 
 // a preference that behaves like useState but is shared between screens (06/07 onboarding and 48 Preferences)
 export function usePref<T extends string | boolean>(name: string): [T, (v: T) => void] { const v = useVar(name) as T; return [v, (x: T) => setVar(name, x)]; }

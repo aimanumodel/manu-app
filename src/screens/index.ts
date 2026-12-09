@@ -16,78 +16,77 @@ import S13 from "./S08b";
 import S14 from "./S09";
 import S15 from "./S10";
 import S16 from "./S11";
-import S17 from "./S11c";
-import S18 from "./S11p";
-import S19 from "./S11t";
-import S20 from "./S12";
-import S21 from "./S12b";
-import S22 from "./S13";
-import S23 from "./S13b";
-import S24 from "./S14";
-import S25 from "./S14b";
-import S26 from "./S14c";
-import S27 from "./S15";
-import S28 from "./S16";
-import S29 from "./S17-Amber";
-import S30 from "./S17-Blue";
-import S31 from "./S17-Red";
-import S32 from "./S17";
-import S33 from "./S18";
-import S34 from "./S19";
-import S35 from "./S19v";
-import S36 from "./S20";
-import S37 from "./S21";
-import S38 from "./S21b";
-import S39 from "./S22";
-import S40 from "./S23";
-import S41 from "./S24";
-import S42 from "./S25";
-import S43 from "./S26";
-import S44 from "./S26b";
-import S45 from "./S27";
-import S46 from "./S28";
-import S47 from "./S28c";
-import S48 from "./S29";
-import S49 from "./S30";
-import S50 from "./S31";
-import S51 from "./S31n";
-import S52 from "./S32";
-import S53 from "./S33";
-import S54 from "./S34";
-import S55 from "./S35";
-import S56 from "./S35e";
-import S57 from "./S36";
-import S58 from "./S37";
-import S59 from "./S37e";
-import S60 from "./S38";
-import S61 from "./S38h";
-import S62 from "./S39";
-import S63 from "./S40";
-import S64 from "./S41";
-import S65 from "./S42";
-import S66 from "./S43";
-import S67 from "./S44";
-import S68 from "./S46";
-import S69 from "./S47";
-import S70 from "./S48";
-import S71 from "./S49";
-import S72 from "./S50";
-import S73 from "./S51";
-import S74 from "./S52";
-import S75 from "./S53";
-import S76 from "./S54.1";
-import S77 from "./S54.10";
-import S78 from "./S54.2";
-import S79 from "./S54.3";
-import S80 from "./S54.4";
-import S81 from "./S54.5";
-import S82 from "./S54.6";
-import S83 from "./S54.7";
-import S84 from "./S54.8";
-import S85 from "./S54.9";
-import S86 from "./S54";
-import S87 from "./S55";
-import S88 from "./S55b";
+import S17 from "./S11p";
+import S18 from "./S11t";
+import S19 from "./S12";
+import S20 from "./S12b";
+import S21 from "./S13";
+import S22 from "./S13b";
+import S23 from "./S14";
+import S24 from "./S14b";
+import S25 from "./S14c";
+import S26 from "./S15";
+import S27 from "./S16";
+import S28 from "./S17-Amber";
+import S29 from "./S17-Blue";
+import S30 from "./S17-Red";
+import S31 from "./S17";
+import S32 from "./S18";
+import S33 from "./S19";
+import S34 from "./S19v";
+import S35 from "./S20";
+import S36 from "./S21";
+import S37 from "./S21b";
+import S38 from "./S22";
+import S39 from "./S23";
+import S40 from "./S24";
+import S41 from "./S25";
+import S42 from "./S26";
+import S43 from "./S26b";
+import S44 from "./S27";
+import S45 from "./S28";
+import S46 from "./S28c";
+import S47 from "./S29";
+import S48 from "./S30";
+import S49 from "./S31";
+import S50 from "./S31n";
+import S51 from "./S32";
+import S52 from "./S33";
+import S53 from "./S34";
+import S54 from "./S35";
+import S55 from "./S35e";
+import S56 from "./S36";
+import S57 from "./S37";
+import S58 from "./S37e";
+import S59 from "./S38";
+import S60 from "./S38h";
+import S61 from "./S39";
+import S62 from "./S40";
+import S63 from "./S41";
+import S64 from "./S42";
+import S65 from "./S43";
+import S66 from "./S44";
+import S67 from "./S46";
+import S68 from "./S47";
+import S69 from "./S48";
+import S70 from "./S49";
+import S71 from "./S50";
+import S72 from "./S51";
+import S73 from "./S52";
+import S74 from "./S53";
+import S75 from "./S54.1";
+import S76 from "./S54.10";
+import S77 from "./S54.2";
+import S78 from "./S54.3";
+import S79 from "./S54.4";
+import S80 from "./S54.5";
+import S81 from "./S54.6";
+import S82 from "./S54.7";
+import S83 from "./S54.8";
+import S84 from "./S54.9";
+import S85 from "./S54";
+import S86 from "./S55";
+import S87 from "./S55b";
 export const SCREENS: Record<string, () => JSX.Element> = {
   "01": S0,
   "01r": S1,
@@ -106,76 +105,75 @@ export const SCREENS: Record<string, () => JSX.Element> = {
   "09": S14,
   "10": S15,
   "11": S16,
-  "11c": S17,
-  "11p": S18,
-  "11t": S19,
-  "12": S20,
-  "12b": S21,
-  "13": S22,
-  "13b": S23,
-  "14": S24,
-  "14b": S25,
-  "14c": S26,
-  "15": S27,
-  "16": S28,
-  "17-Amber": S29,
-  "17-Blue": S30,
-  "17-Red": S31,
-  "17": S32,
-  "18": S33,
-  "19": S34,
-  "19v": S35,
-  "20": S36,
-  "21": S37,
-  "21b": S38,
-  "22": S39,
-  "23": S40,
-  "24": S41,
-  "25": S42,
-  "26": S43,
-  "26b": S44,
-  "27": S45,
-  "28": S46,
-  "28c": S47,
-  "29": S48,
-  "30": S49,
-  "31": S50,
-  "31n": S51,
-  "32": S52,
-  "33": S53,
-  "34": S54,
-  "35": S55,
-  "35e": S56,
-  "36": S57,
-  "37": S58,
-  "37e": S59,
-  "38": S60,
-  "38h": S61,
-  "39": S62,
-  "40": S63,
-  "41": S64,
-  "42": S65,
-  "43": S66,
-  "44": S67,
-  "46": S68,
-  "47": S69,
-  "48": S70,
-  "49": S71,
-  "50": S72,
-  "51": S73,
-  "52": S74,
-  "53": S75,
-  "54.1": S76,
-  "54.10": S77,
-  "54.2": S78,
-  "54.3": S79,
-  "54.4": S80,
-  "54.5": S81,
-  "54.6": S82,
-  "54.7": S83,
-  "54.8": S84,
-  "54.9": S85,
-  "54": S86,
-  "55": S87,
-  "55b": S88,
+  "11p": S17,
+  "11t": S18,
+  "12": S19,
+  "12b": S20,
+  "13": S21,
+  "13b": S22,
+  "14": S23,
+  "14b": S24,
+  "14c": S25,
+  "15": S26,
+  "16": S27,
+  "17-Amber": S28,
+  "17-Blue": S29,
+  "17-Red": S30,
+  "17": S31,
+  "18": S32,
+  "19": S33,
+  "19v": S34,
+  "20": S35,
+  "21": S36,
+  "21b": S37,
+  "22": S38,
+  "23": S39,
+  "24": S40,
+  "25": S41,
+  "26": S42,
+  "26b": S43,
+  "27": S44,
+  "28": S45,
+  "28c": S46,
+  "29": S47,
+  "30": S48,
+  "31": S49,
+  "31n": S50,
+  "32": S51,
+  "33": S52,
+  "34": S53,
+  "35": S54,
+  "35e": S55,
+  "36": S56,
+  "37": S57,
+  "37e": S58,
+  "38": S59,
+  "38h": S60,
+  "39": S61,
+  "40": S62,
+  "41": S63,
+  "42": S64,
+  "43": S65,
+  "44": S66,
+  "46": S67,
+  "47": S68,
+  "48": S69,
+  "49": S70,
+  "50": S71,
+  "51": S72,
+  "52": S73,
+  "53": S74,
+  "54.1": S75,
+  "54.10": S76,
+  "54.2": S77,
+  "54.3": S78,
+  "54.4": S79,
+  "54.5": S80,
+  "54.6": S81,
+  "54.7": S82,
+  "54.8": S83,
+  "54.9": S84,
+  "54": S85,
+  "55": S86,
+  "55b": S87,
 };

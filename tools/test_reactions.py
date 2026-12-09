@@ -31,7 +31,6 @@ async def main():
                 if r[0][2] == 390 and r[0][3] >= 844: continue
                 exp = expect(code, r[2])
                 if exp is None: continue
-                exp = {"11t": "11c"}.get(exp, exp)   # 11t (type your question) opens the conversation 11c (src/services/index.ts)
                 await pg.goto("about:blank"); await pg.goto(f"http://127.0.0.1:{PORT}/index.html#{code}")
                 await pg.evaluate("sessionStorage.clear()"); await pg.goto("about:blank"); await pg.goto(f"http://127.0.0.1:{PORT}/index.html#{code}"); await pg.wait_for_timeout(500)
                 loc = pg.locator(f".screen-layer[aria-hidden='false'] [data-r='{i}']")
@@ -60,8 +59,7 @@ async def main():
             await pg.goto(f"http://127.0.0.1:{PORT}/index.html#{code}"); await pg.evaluate("sessionStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(400)
             for _ in range(6): await pg.mouse.move(195, 400); await pg.mouse.wheel(0, 900); await pg.wait_for_timeout(120)
             top = await pg.evaluate("document.querySelector('.screen-layer:last-of-type .screen-scroll').scrollTop")
-            grows = code == "48" and top > f["h"] - 844   # 48 grows by its Manu section (src/screens/_manu.tsx)
-            if abs(top - (f["h"] - 844)) > 2 and not grows: fails.append((code, -1, None, f"scroll {top} expected {f['h']-844}", ""))
+            if abs(top - (f["h"] - 844)) > 2: fails.append((code, -1, None, f"scroll {top} expected {f['h']-844}", ""))
         await b.close()
     for x in fails: print("FAIL", x)
     print("tested", n, "taps;", len(fails), "failures;", "page errors:", errs[:3])
