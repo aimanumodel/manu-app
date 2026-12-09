@@ -226,7 +226,7 @@ export const TAPPABLE = 'button, a, label, [data-own], [class*="cursor-pointer"]
 // Shorter view (dy < 0, e.g. Safari with its bars): the bottom moves up and stays put, and the screen content scrolls under it.
 let viewDy = 0; const dyListeners = new Set<() => void>();
 export function setViewDy(dy: number) { dy = Math.max(-204, Math.round(dy)); if (dy === viewDy) return; viewDy = dy; dyListeners.forEach(f => f()); }
-function useViewDy() { const [d, setD] = useState(viewDy); useEffect(() => { const f = () => setD(viewDy); dyListeners.add(f); return () => { dyListeners.delete(f); }; }, []); return d; }
+export function useViewDy() { const [d, setD] = useState(viewDy); useEffect(() => { const f = () => setD(viewDy); dyListeners.add(f); return () => { dyListeners.delete(f); }; }, []); return d; }
 const BOTTOM = 560; // Figma y from which a layer belongs to the bottom of the screen
 /** Pin a layer: position: fixed at its Figma box. Its containing block is the (scaled) phone / screen layer, not the
  *  scrolling content, so it stays perfectly still while the content scrolls (no per-frame transforms, no jitter). */

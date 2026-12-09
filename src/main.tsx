@@ -90,6 +90,7 @@ document.body.appendChild(probe);
 const screenHeight = () => Math.max(innerHeight, probe.getBoundingClientRect().height);
 // Is the page drawn under the phone's status bar (then the design keeps its own status-bar space) or below it
 // (browser, or a Home Screen app with an opaque status bar: then the design's status-bar strip is cut off)?
+const MIN_VH = 780; // the shortest view (Figma points) the screens are laid out for; shorter windows scale the phone down
 const STATUS_CROP = 40; // Figma points of the drawn status bar (50) that are not needed below a real one
 // A Home Screen app (opaque status bar): the fixed stage starts right below the status bar (measured on an iPhone 16:
 // fixed boxes go from below the status bar to the very bottom, while the page itself is drawn from the top and
@@ -103,7 +104,9 @@ const fit = () => {
   if (phone) {
     crop = underStatusBar() ? 0 : STATUS_CROP;
     s = innerWidth / 390; vh = h / s + crop;
-    if (vh < 640) { s = h / (640 - crop); vh = 640; } // very short (landscape, tiny window): scale
+    // Shorter than MIN_VH (Safari with its bars, small phones): scale the phone down a little instead of pulling the
+    // bottom buttons over the content (9 Dec: text and buttons overlapped on an iPhone in Safari). At most ~10 % smaller.
+    if (vh < MIN_VH) { s = h / (MIN_VH - crop); vh = MIN_VH; }
   } else s = Math.min(1, (innerWidth - m) / 390, (h - m) / 844);
   de.style.setProperty("--fit", String(s)); de.style.setProperty("--dh", vh + "px"); de.style.setProperty("--sh", h + "px");
   de.style.setProperty("--crop", -crop * s + "px");

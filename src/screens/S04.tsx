@@ -43,7 +43,7 @@ export const OPTS: Opt[] = [...CAR_KEYS.map(CAR_OPT),
 export function CarOption({ o, on, prefix }: { o: Opt; on: boolean; prefix: string }) {
   const I = (n: string) => `${prefix};${n}`;
   return (
-    <button {...own(() => setKnown(o.key))} className={(on ? "bg-white" : "backdrop-blur-[12px] bg-[rgba(229,229,229,0.14)] border border-[rgba(255,255,255,0.12)] border-solid") + " content-stretch flex flex-col gap-[10px] items-start pb-[14px] pt-[10px] px-[10px] relative rounded-[22px] shrink-0 w-[169px]"} data-node-id={I(o.id)} data-name={`Option · ${o.short}`}>
+    <button {...own(() => setKnown(o.key))} className={(on ? "bg-white" : "backdrop-blur-[12px] bg-[rgba(229,229,229,0.14)] border border-[rgba(255,255,255,0.12)] border-solid") + " content-stretch flex flex-col gap-[10px] items-start pb-[14px] pt-[10px] px-[10px] relative rounded-[22px] min-w-0 w-full h-full"} data-node-id={I(o.id)} data-name={`Option · ${o.short}`}>
       {o.car ? (
         <div className="h-[90px] relative shrink-0 w-full" data-node-id={I(o.carNode!)} data-name={`Car · ${o.short}`}>
           <CarStill className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 top-[calc(50%+2px)]" style={{ height: o.car.h, width: o.car.w }} node={o.car.node} name={o.car.name} renderNode={o.car.renderNode} img={o.car.img} />
@@ -103,7 +103,7 @@ export default function Component04CarYouKnow() {
           <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search make or model" aria-label="Search make or model"
             className="flex-1 min-w-0 bg-transparent outline-none border-0 p-0 font-['Geist:Regular'] font-normal leading-[normal] text-[#16181c] placeholder:text-[#5f6670] text-[15px]" data-node-id="520:3376" />
         </label>
-        <div className="content-start cursor-pointer flex flex-wrap gap-[12px] items-start relative shrink-0 w-full" data-node-id="520:3377" data-name="Choice · Car you know">
+        <div className="cursor-pointer grid grid-cols-2 auto-rows-fr gap-[12px] relative shrink-0 w-full" data-node-id="520:3377" data-name="Choice · Car you know">{/* every card as tall as the tallest (BYD's system name takes two lines) */}
           {shown.map(o => <CarOption key={o.id} o={o} on={sel === o.key} prefix="I520:3377" />)}
         </div>
       </div>
