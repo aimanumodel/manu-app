@@ -28,7 +28,7 @@ export default function Component12Listening() {
             </div>
           </div>
         </div>
-        <div className="absolute h-[140px] left-0 overflow-clip top-[288px] w-[350px]" data-node-id="601:4025" data-name="Heading">
+        <div className="absolute h-[164px] left-0 overflow-clip top-[288px] w-[350px]" data-node-id="601:4025" data-name="Heading">
           <div className="[word-break:break-word] absolute font-['Geist:Regular'] font-normal leading-[0] left-0 text-[44px] text-white top-0 w-[350px]" data-node-id="601:4026">
             <p className="leading-none mb-0">I am</p>
             <p className="leading-none">listening.</p>

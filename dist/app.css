@@ -1148,6 +1148,9 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   .h-\[162px\] {
     height: 162px;
   }
+  .h-\[164px\] {
+    height: 164px;
+  }
   .h-\[174px\] {
     height: 174px;
   }
@@ -1396,6 +1399,9 @@ html.is-phone #device input, html.is-phone #device textarea { -webkit-user-selec
   }
   .shrink-0 {
     flex-shrink: 0;
+  }
+  .grow {
+    flex-grow: 1;
   }
   .-translate-x-1\/2 {
     --tw-translate-x: calc(calc(1 / 2 * 100%) * -1);

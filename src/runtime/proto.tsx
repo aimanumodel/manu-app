@@ -250,7 +250,8 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
   const pinnedRef = useRef<HTMLElement[]>([]);
   const runRef = useRef(run); runRef.current = run;
   const scrolls = f.h > VIEW_H;
-  const short = dy < 0 && !sheet && f.h <= VIEW_H, scrollsNow = scrolls || short;
+  const [extra, setExtra] = useState(0); // px added at the bottom when the real content is longer than the Figma frame
+  const short = dy < 0 && !sheet && f.h <= VIEW_H, scrollsNow = scrolls || short || extra > 0;
   useLayoutEffect(() => { const c = canvasRef.current!; CANVASES.set(layer.key, c); return () => { CANVASES.delete(layer.key); }; }, [layer.key]);
 
   useLayoutEffect(() => {
@@ -378,6 +379,36 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
   }, [layer.key, today, bindTick, dy]); // rebind when today's demo car changes (some reactions belong to the Model Y only) or controls were re-rendered
   useEffect(() => { if (canvasRef.current) { placeAssets(canvasRef.current); decorateOrbs(canvasRef.current); } });
 
+  // the real content can be longer than the Figma frame (longer words, an added section): grow the canvas so the
+  // last line can always be scrolled above the bottom buttons and tab bar
+  useEffect(() => {
+    if (sheet) return;
+    let raf = 0, t = 0;
+    const measure = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => {
+      const cv = canvasRef.current, sc = scrollRef.current; if (!cv || !sc || cv.classList.contains("measuring")) return;
+      const cr = cv.getBoundingClientRect(), k = cr.width / 390 || 1, vr = sc.getBoundingClientRect(), V = vr.height / k;
+      const shown = (el: Element | null) => { for (let a = el as HTMLElement | null; a && a !== cv; a = a.parentElement) {
+        if (a.dataset.pinfix !== undefined || a.getAttribute("aria-hidden") === "true") return false;
+        const st = getComputedStyle(a); if (st.position === "fixed" || st.display === "none" || st.visibility === "hidden" || +st.opacity < .05) return false; } return true; };
+      const clipped = (el: Element, bot: number) => { for (let a = el.parentElement; a && a !== cv; a = a.parentElement) if (getComputedStyle(a).overflowY !== "visible") bot = Math.min(bot, a.getBoundingClientRect().bottom); return bot; };
+      let bottom = 0;
+      const tw = document.createTreeWalker(cv, NodeFilter.SHOW_TEXT); let n: Node | null; const rg = document.createRange();
+      while ((n = tw.nextNode())) { if (!n.textContent?.trim() || !shown(n.parentElement)) continue; rg.selectNodeContents(n); const q = rg.getBoundingClientRect();
+        if (q.height < 2 || q.right < cr.left || q.left > cr.right) continue; bottom = Math.max(bottom, (clipped(n.parentElement!, q.bottom) - cr.top) / k); }
+      cv.querySelectorAll("button, input, textarea").forEach(e => { if (!shown(e)) return; const q = e.getBoundingClientRect(); if (q.height >= 2) bottom = Math.max(bottom, (clipped(e, q.bottom) - cr.top) / k); });
+      let dock = V; // top of the buttons / tab bar pinned at the bottom of the view
+      cv.querySelectorAll<HTMLElement>("[data-pinfix]").forEach(e => { const q = e.getBoundingClientRect(), top = (q.top - vr.top) / k; if (q.height < 4 || top < V * .5) return;
+        const st = getComputedStyle(e), bg = st.backgroundColor.match(/[\d.]+/g);
+        if ((bg && (bg.length < 4 || +bg[3] > .5)) || st.backdropFilter !== "none" || e.querySelector("button, img, svg")) dock = Math.min(dock, top); });
+      const base = Math.max(f.h, VIEW_H + dy), need = Math.ceil(bottom + 16 + (V - dock) - base);
+      setExtra(x => { const v = need > 2 ? Math.min(need, 1200) : 0; return Math.abs(v - x) > 2 ? v : x; });
+    }); };
+    measure(); t = window.setTimeout(measure, 600); document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure); if (canvasRef.current?.firstElementChild) ro.observe(canvasRef.current.firstElementChild);
+    addEventListener("resize", measure);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t); ro.disconnect(); removeEventListener("resize", measure); };
+  }, [layer.key, today, bindTick, dy, active]);
+
   // after-delay reactions
   useEffect(() => {
     if (!active) return;
@@ -405,7 +436,7 @@ export function FrameView({ layer, active, children, run }: { layer: Layer; acti
     <div className={`screen-layer anim-${layer.anim}${layer.overlay && !layer.under ? " is-overlay" : ""}`} style={{ animationDuration: layer.dur + "ms", pointerEvents: active ? "auto" : "none" }} aria-hidden={!active}>
       <div className="screen-scroll" ref={scrollRef} onScroll={scrollsNow ? onScroll : undefined} style={{ overflowY: scrollsNow ? "auto" : "hidden" }}>
         {scrolls && <div className="scroll-fade" aria-hidden="true" />}
-        <div className="screen-canvas" ref={canvasRef} style={{ height: Math.max(f.h, VIEW_H + dy) }} onClick={onCanvasClick}>
+        <div className="screen-canvas" ref={canvasRef} style={{ height: Math.max(f.h, VIEW_H + dy) + extra }} onClick={onCanvasClick}>
           {children}
           {spot(false)}
         </div>
