@@ -225,7 +225,7 @@ void main(){ vec3 w = vec3(aP.x*40., 0., mix(25., -320., aP.y*.5+.5)); vW = w; g
 precision highp float; in vec3 vW; out vec4 o;
 uniform float uOff, uBlue, uEgo, uDash, uFlick, uOuter, uT;
 float line(float x, float c, float w){ float d = abs(x-c); float aa = fwidth(x)*1.2; return 1.-smoothstep(w-aa, w+aa, d); }
-float dash(float z, float on, float per){ float f = fract((z+uOff)/per); return step(f, on/per); }
+float dash(float z, float on, float per){ float f = fract((z-uOff)/per); return step(f, on/per); }
 void main(){
   float far = -vW.z;
   vec3 road = mix(vec3(.30,.32,.35), vec3(.055,.065,.08), smoothstep(-4., 90., far));
